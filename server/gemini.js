@@ -1,11 +1,19 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+dotenv.config({ path: resolve(__dirname, '.env') });
+
 import { GoogleGenAI } from '@google/genai';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Client — initialised once at module load
 // GEMINI_API_KEY must be set in server/.env
 // ─────────────────────────────────────────────────────────────────────────────
-const MODEL = 'gemini-3.6-flash';
+const MODEL = 'gemini-3.8-flash';
+const FALLBACK_MODELS = ['gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash'];
 
 function getClient() {
   if (!process.env.GEMINI_API_KEY) {
@@ -116,20 +124,58 @@ function cleanJSON(str) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Utility: single Gemini call with JSON output mode
+// Utility: single Gemini call with JSON output mode (streamed to avoid fetch
+// headersTimeout on large responses, with retry and model fallback on 503/429)
 // ─────────────────────────────────────────────────────────────────────────────
-async function callGemini(prompt) {
+async function callGemini(prompt, maxRetries = 1) {
   const ai = getClient();
-  const response = await ai.models.generateContent({
-    model: MODEL,
-    contents: prompt,
-    config: {
-      responseMimeType: 'application/json',
-      temperature: 0.1,   // deterministic extraction
-    },
-  });
-  const raw = response.text ?? '';
-  return JSON.parse(cleanJSON(raw));
+  const modelsToTry = [MODEL, ...FALLBACK_MODELS];
+  let lastError;
+
+  for (const model of modelsToTry) {
+    for (let attempt = 1; attempt <= maxRetries + 1; attempt++) {
+      try {
+        const stream = await ai.models.generateContentStream({
+          model,
+          contents: prompt,
+          config: {
+            responseMimeType: 'application/json',
+            temperature: 0.1,   // deterministic extraction
+            thinkingConfig: { thinkingBudget: 0 },
+          },
+        });
+
+        let raw = '';
+        for await (const chunk of stream) {
+          raw += chunk.text ?? '';
+        }
+        return JSON.parse(cleanJSON(raw));
+      } catch (err) {
+        const causeMsg = err.cause ? ` (cause: ${err.cause.code || err.cause.message})` : '';
+        const isTransient =
+          err.message?.includes('fetch failed') ||
+          err.message?.includes('"code":503') ||
+          err.message?.includes('"code":429') ||
+          err.status === 503 ||
+          err.status === 429;
+        lastError = new Error(`[${model}] ${err.message}${causeMsg}`);
+
+        if (isTransient && attempt <= maxRetries) {
+          const delayMs = 1500 * attempt;
+          console.warn(`[GEMINI] ${model} attempt ${attempt} failed (${err.status || 'network'}) — retrying in ${delayMs}ms...`);
+          await new Promise((r) => setTimeout(r, delayMs));
+          continue;
+        }
+        if (isTransient) {
+          console.warn(`[GEMINI] ${model} unavailable (${err.status || err.message}), falling back to next model...`);
+          break;
+        }
+        throw lastError;
+      }
+    }
+  }
+
+  throw lastError;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
