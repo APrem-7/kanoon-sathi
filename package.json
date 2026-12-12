@@ -7,7 +7,15 @@
     "dev": "concurrently \"vite\" \"node server/index.js\"",
     "dev:frontend": "vite",
     "dev:backend": "node server/index.js",
+    "import:tn": "node scripts/import-tamil-nadu.mjs",
+    "import:up": "node scripts/import-up.mjs",
+    "import:wb": "node scripts/import-wb.mjs",
+    "import:ap": "node scripts/import-ap.mjs",
+    "import:uttarakhand": "node scripts/import-uttarakhand.mjs",
+    "import:rajasthan": "node scripts/import-rajasthan.mjs",
+    "prebuild": "node scripts/import-tamil-nadu.mjs --if-exists && node scripts/import-up.mjs --if-exists && node scripts/import-wb.mjs --if-exists && node scripts/import-ap.mjs --if-exists && node scripts/import-uttarakhand.mjs --if-exists && node scripts/import-rajasthan.mjs --if-exists",
     "build": "vite build",
+    "test": "node src/utils/stampDuty.test.js",
     "preview": "vite preview"
   },
   "dependencies": {
