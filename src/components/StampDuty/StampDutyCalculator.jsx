@@ -24,6 +24,7 @@ import {
   calculateAPDuty, getAPCategories, getAPDocumentsByCategory, getAPScheduleMeta,
   calculateUttarakhandDuty, getUttarakhandInstruments, getUttarakhandSubtypes, getUttarakhandScheduleMeta,
   calculateRajasthanDuty, getRajasthanCategories, getRajasthanEntriesByCategory, getRajasthanEntryById, getRajasthanBuyerCategories, getRajasthanScheduleMeta,
+  calculatePunjabDuty, getPunjabDeeds, getPunjabDeedByItem, getPunjabScheduleMeta,
 } from '../../utils/stampDuty';
 import './StampDutyCalculator.css';
 
@@ -161,6 +162,16 @@ const INITIAL_RJ_INPUTS = {
   anywhereRegistration: false,
 };
 
+const INITIAL_PB_INPUTS = {
+  consideration: '',
+  collectorValue: '',
+  annualRent: '',
+  averageAnnualRent: '',
+  leaseTermYears: '',
+  leaseBandConfirmed: false,
+  mutationRequired: false,
+};
+
 function WrapSelect({ name, value, defaultValue, options, onChange, placeholder = 'Select...' }) {
   const [open, setOpen] = useState(false);
   const [internalValue, setInternalValue] = useState(defaultValue ?? options[0]?.value ?? '');
@@ -268,6 +279,8 @@ export default function StampDutyCalculator() {
   const [rjEntryId, setRjEntryId] = useState('');
   const [rjInputs, setRjInputs] = useState(INITIAL_RJ_INPUTS);
   const [rjError, setRjError] = useState('');
+  const [pbInputs, setPbInputs] = useState(INITIAL_PB_INPUTS);
+  const [pbError, setPbError] = useState('');
   const [result, setResult] = useState(null);
 
   const telanganaDeeds = useMemo(() => getTelanganaDeeds(), []);
@@ -311,6 +324,13 @@ export default function StampDutyCalculator() {
   const rjSelectedEntry = useMemo(
     () => (selectedState === 'rajasthan' && rjEntryId ? getRajasthanEntryById(rjEntryId) : null),
     [selectedState, rjEntryId]
+  );
+
+  const pbDeeds = useMemo(() => getPunjabDeeds(), []);
+  const pbMeta = useMemo(() => getPunjabScheduleMeta(), []);
+  const pbSelectedRule = useMemo(
+    () => (selectedState === 'punjab' ? getPunjabDeedByItem(transaction) : null),
+    [selectedState, transaction]
   );
 
   useEffect(() => {
@@ -408,6 +428,8 @@ export default function StampDutyCalculator() {
       setTransaction('1');
     } else if (selectedState === 'rajasthan') {
       setTransaction(rjCategories[0]?.category || 'Sale Deed (Conveyance)');
+    } else if (selectedState === 'punjab') {
+      setTransaction(pbDeeds[0]?.source_item || '1');
     }
     setTnInputs(INITIAL_TN_INPUTS);
     setTnError('');
@@ -421,8 +443,16 @@ export default function StampDutyCalculator() {
     setUkError('');
     setRjInputs(INITIAL_RJ_INPUTS);
     setRjError('');
+    setPbInputs(INITIAL_PB_INPUTS);
+    setPbError('');
     setResult(null);
-  }, [selectedState, tnTransactions, upDocuments, wbInstruments, apCategories, rjCategories]);
+  }, [selectedState, tnTransactions, upDocuments, wbInstruments, apCategories, rjCategories, pbDeeds]);
+
+  const updatePbField = (field, value) => {
+    setPbInputs(prev => ({ ...prev, [field]: value }));
+    setPbError('');
+    setResult(null);
+  };
 
   const updateRjField = (field, value) => {
     setRjInputs(prev => ({ ...prev, [field]: value }));
@@ -572,6 +602,18 @@ export default function StampDutyCalculator() {
       return;
     }
 
+    if (selectedState === 'punjab') {
+      const calc = calculatePunjabDuty(transaction, pbInputs);
+      if (!calc.ok) {
+        setPbError(calc.error);
+        setResult(null);
+        return;
+      }
+      setPbError('');
+      setResult(calc);
+      return;
+    }
+
     const data = new FormData(event.currentTarget);
     const consideration = Number(data.get('consideration'));
     const circleValue = Number(data.get('circleValue')) || 0;
@@ -615,7 +657,7 @@ export default function StampDutyCalculator() {
       <div className="stamp-duty-grid">
         <form
           className="stamp-duty-form"
-          noValidate={selectedState === 'tamil_nadu' || selectedState === 'uttar_pradesh' || selectedState === 'west_bengal' || selectedState === 'andhra_pradesh' || selectedState === 'uttarakhand' || selectedState === 'rajasthan'}
+          noValidate={selectedState === 'tamil_nadu' || selectedState === 'uttar_pradesh' || selectedState === 'west_bengal' || selectedState === 'andhra_pradesh' || selectedState === 'uttarakhand' || selectedState === 'rajasthan' || selectedState === 'punjab'}
           onSubmit={calculate}
           onReset={() => {
             setBuyer('woman');
@@ -639,6 +681,8 @@ export default function StampDutyCalculator() {
             setRjEntryId('');
             setRjInputs(INITIAL_RJ_INPUTS);
             setRjError('');
+            setPbInputs(INITIAL_PB_INPUTS);
+            setPbError('');
             setResult(null);
           }}
         >
@@ -664,6 +708,7 @@ export default function StampDutyCalculator() {
                   { value: 'andhra_pradesh', label: 'Andhra Pradesh' },
                   { value: 'uttarakhand', label: 'Uttarakhand' },
                   { value: 'rajasthan', label: 'Rajasthan' },
+                  { value: 'punjab', label: 'Punjab' },
                 ]}
                 onChange={(val) => setSelectedState(val)}
               />
@@ -705,7 +750,12 @@ export default function StampDutyCalculator() {
                                         value: cat.category,
                                         label: cat.category,
                                       }))
-                                    : mpDeeds.map((deed) => ({ value: deed, label: deed }))
+                                    : selectedState === 'punjab'
+                                      ? pbDeeds.map((d) => ({
+                                          value: d.source_item,
+                                          label: d.deed,
+                                        }))
+                                      : mpDeeds.map((deed) => ({ value: deed, label: deed }))
                 }
                 onChange={(val) => {
                   setTransaction(val);
@@ -720,6 +770,10 @@ export default function StampDutyCalculator() {
                   } else if (selectedState === 'rajasthan') {
                     setRjInputs(prev => ({ ...INITIAL_RJ_INPUTS, includeMisc: prev.includeMisc }));
                     setRjError('');
+                    setResult(null);
+                  } else if (selectedState === 'punjab') {
+                    setPbInputs(INITIAL_PB_INPUTS);
+                    setPbError('');
                     setResult(null);
                   }
                 }}
@@ -901,7 +955,7 @@ export default function StampDutyCalculator() {
               </label>
             )}
 
-            {selectedState !== 'tamil_nadu' && selectedState !== 'uttar_pradesh' && selectedState !== 'west_bengal' && selectedState !== 'andhra_pradesh' && selectedState !== 'uttarakhand' && selectedState !== 'rajasthan' && (
+            {selectedState !== 'tamil_nadu' && selectedState !== 'uttar_pradesh' && selectedState !== 'west_bengal' && selectedState !== 'andhra_pradesh' && selectedState !== 'uttarakhand' && selectedState !== 'rajasthan' && selectedState !== 'punjab' && (
               <>
                 <label>
                   Property type
@@ -924,7 +978,71 @@ export default function StampDutyCalculator() {
             )}
           </div>
 
-          {selectedState === 'rajasthan' ? (
+          {selectedState === 'punjab' ? (
+            <div className="stamp-duty-fields" style={{ marginTop: '15px' }}>
+              {pbSelectedRule?.duty_basis === 'Higher of consideration and collector value' ? (
+                <>
+                  <label>
+                    Consideration amount (₹)
+                    <span className="stamp-duty-input-icon"><BadgeIndianRupee size={15} /><input name="consideration" type="text" inputMode="decimal" placeholder="e.g. 5000000" value={pbInputs.consideration} onChange={(e) => updatePbField('consideration', e.target.value)} /></span>
+                  </label>
+                  <label>
+                    Collector value (₹)
+                    <span className="stamp-duty-input-icon"><BadgeIndianRupee size={15} /><input name="collectorValue" type="text" inputMode="decimal" placeholder="e.g. 5000000" value={pbInputs.collectorValue} onChange={(e) => updatePbField('collectorValue', e.target.value)} /></span>
+                  </label>
+                </>
+              ) : pbSelectedRule?.source_item?.startsWith('10.') ? (
+                <>
+                  <label>
+                    Lease term (years, optional boundary check)
+                    <input name="leaseTermYears" type="text" inputMode="decimal" placeholder="e.g. 3 or 15" value={pbInputs.leaseTermYears} onChange={(e) => updatePbField('leaseTermYears', e.target.value)} />
+                    <small>Printed bands overlap at exact 5, 10, 20 and 30 years.</small>
+                  </label>
+                  {pbSelectedRule.source_item === '10.i' ? (
+                    <label>
+                      Annual rent amount (₹)
+                      <span className="stamp-duty-input-icon"><BadgeIndianRupee size={15} /><input name="annualRent" type="text" inputMode="decimal" placeholder="e.g. 120000" value={pbInputs.annualRent} onChange={(e) => updatePbField('annualRent', e.target.value)} /></span>
+                    </label>
+                  ) : (
+                    <>
+                      <label>
+                        Average annual rent (AAR, ₹)
+                        <span className="stamp-duty-input-icon"><BadgeIndianRupee size={15} /><input name="averageAnnualRent" type="text" inputMode="decimal" placeholder="e.g. 240000" value={pbInputs.averageAnnualRent} onChange={(e) => updatePbField('averageAnnualRent', e.target.value)} /></span>
+                      </label>
+                      <label>
+                        Annual rent for RF (₹, defaults to AAR)
+                        <span className="stamp-duty-input-icon"><BadgeIndianRupee size={15} /><input name="annualRent" type="text" inputMode="decimal" placeholder="Optional if same as AAR" value={pbInputs.annualRent} onChange={(e) => updatePbField('annualRent', e.target.value)} /></span>
+                      </label>
+                    </>
+                  )}
+                  {[5, 10, 20, 30].includes(Number(pbInputs.leaseTermYears)) && pbInputs.leaseTermYears !== '' && (
+                    <div className="stamp-duty-field-full">
+                      <label className="stamp-duty-checkbox">
+                        <input type="checkbox" name="leaseBandConfirmed" checked={pbInputs.leaseBandConfirmed} onChange={(e) => updatePbField('leaseBandConfirmed', e.target.checked)} />
+                        Confirm selected lease band applies for exact {pbInputs.leaseTermYears}-year boundary
+                      </label>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="stamp-duty-info-box">
+                  Fixed-amount schedule entry (<strong>Item {pbSelectedRule?.source_item}</strong>: {pbSelectedRule?.deed}) — no property valuation required.
+                </div>
+              )}
+
+              <div className="stamp-duty-field-full">
+                <label className="stamp-duty-checkbox">
+                  <input
+                    type="checkbox"
+                    name="mutationRequired"
+                    checked={pbInputs.mutationRequired}
+                    onChange={(e) => updatePbField('mutationRequired', e.target.checked)}
+                  />
+                  Mutation required? (adds ₹600)
+                </label>
+              </div>
+            </div>
+          ) : selectedState === 'rajasthan' ? (
             <div className="stamp-duty-fields" style={{ marginTop: '15px' }}>
               <div className="stamp-duty-field-full">
                 <span className="stamp-duty-badge">Rates as published on {rjMeta.applicableOn}</span>
@@ -2091,6 +2209,9 @@ export default function StampDutyCalculator() {
           {rjError && selectedState === 'rajasthan' && (
             <div className="stamp-duty-error" role="alert">{rjError}</div>
           )}
+          {pbError && selectedState === 'punjab' && (
+            <div className="stamp-duty-error" role="alert">{pbError}</div>
+          )}
 
           <div className="stamp-duty-actions">
             <button type="reset" className="stamp-duty-reset"><RotateCcw size={15} /> Reset</button>
@@ -2100,7 +2221,75 @@ export default function StampDutyCalculator() {
 
         <aside className="stamp-duty-result" aria-live="polite">
           {result ? (
-            result.state === 'rajasthan' ? (
+            result.state === 'punjab' ? (
+              <>
+                <div className="stamp-duty-result-heading">
+                  <span><ReceiptIndianRupee size={20} /></span>
+                  <div>
+                    <small>Estimated total (Item {result.sourceItem} • PDF p.{result.pdfPage})</small>
+                    <strong>
+                      {result.total !== null ? rupees.format(result.total) : 'Needs official verification'}
+                    </strong>
+                  </div>
+                </div>
+                <dl className="stamp-duty-breakdown">
+                  <div>
+                    <dt>Deed</dt>
+                    <dd>{result.deed}</dd>
+                  </div>
+                  {result.sdBasis !== null && (
+                    <div>
+                      <dt>Assessed / duty basis</dt>
+                      <dd>{rupees.format(result.sdBasis)}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>Stamp duty ({result.sdNote})</dt>
+                    <dd>{result.stampDuty !== null ? rupees.format(result.stampDuty) : 'Needs official verification'}</dd>
+                  </div>
+                  {result.sic !== null && (
+                    <div>
+                      <dt>Social infrastructure cess (1%)</dt>
+                      <dd>{rupees.format(result.sic)}</dd>
+                    </div>
+                  )}
+                  {result.rfBasis !== null && result.rfBasis !== result.sdBasis && (
+                    <div>
+                      <dt>Registration fee basis</dt>
+                      <dd>{rupees.format(result.rfBasis)}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>Registration fee ({result.rfNote})</dt>
+                    <dd>{result.registrationFee !== null ? rupees.format(result.registrationFee) : 'Needs official verification'}</dd>
+                  </div>
+                  <div>
+                    <dt>Facilitation charges</dt>
+                    <dd>{rupees.format(result.facilitation)}</dd>
+                  </div>
+                  {result.pidb !== null && (
+                    <div>
+                      <dt>PIDB (1%)</dt>
+                      <dd>{rupees.format(result.pidb)}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>Pasting fee</dt>
+                    <dd>{rupees.format(result.pasting)}</dd>
+                  </div>
+                  <div>
+                    <dt>Mutation fee</dt>
+                    <dd>{rupees.format(result.mutation)}</dd>
+                  </div>
+                </dl>
+                {result.overlappingLeaseBand && (
+                  <p style={{ fontSize: '12px', color: '#9c4221', marginTop: '8px' }}>
+                    <strong>Boundary overlap:</strong> Exact 5, 10, 20 or 30-year lease terms overlap printed bands; confirm the applicable band.
+                  </p>
+                )}
+                <div className="stamp-duty-ready"><Check size={15} /> {result.total !== null ? 'Calculated from Punjab Revenue Dept PDF (Page 1).' : 'Verify overlapping lease band before summing total.'}</div>
+              </>
+            ) : result.state === 'rajasthan' ? (
               <>
                 <div className="stamp-duty-result-heading">
                   <span><ReceiptIndianRupee size={20} /></span>
@@ -2460,6 +2649,8 @@ export default function StampDutyCalculator() {
                 <><strong>Schedule-based estimate, not a live calculator quote.</strong> Uses Uttarakhand Registration Dept schedule ({ukMeta.instrumentCount} instruments, {ukMeta.serviceCount} services; checked {ukMeta.sourceChecked}) and {ukMeta.feeCapNotice} District circle-rate valuations must be confirmed separately.</>
               ) : selectedState === 'rajasthan' ? (
                 <><strong>Rates as published on {rjMeta.applicableOn}.</strong> Uses the supplied RajNivesh PDF ({rjMeta.totalDocuments} document rows, {rjMeta.totalMisc} misc service rows). Later fee changes have not been checked.</>
+              ) : selectedState === 'punjab' ? (
+                <><strong>Undated departmental PDF estimate (Page 1).</strong> Uses Punjab Revenue Department&rsquo;s &ldquo;Document wise Detail of Stamp Duty&rdquo; ({pbMeta.totalDeeds} deed rules). Blank levy cells are omitted; explicit Nil is shown as ₹0.</>
               ) : (
                 <><strong>Estimate, not a payment quote.</strong> This preview uses published rates for {selectedState === 'telangana' ? 'Telangana' : selectedState === 'kerala' ? 'Kerala' : selectedState === 'mp' ? 'Madhya Pradesh' : 'Delhi'}. Confirm the final amount with the sub-registrar.</>
               )}
@@ -2484,6 +2675,10 @@ export default function StampDutyCalculator() {
           ) : selectedState === 'rajasthan' ? (
             <a href={result?.state === 'rajasthan' ? result.sourcePageUrl : rjMeta.sourcePdf} target="_blank" rel="noreferrer">
               View official RajNivesh PDF{result?.state === 'rajasthan' ? ` (Page ${result.entry.pdf_page})` : ''} ↗
+            </a>
+          ) : selectedState === 'punjab' ? (
+            <a href={pbMeta.departmentPage} target="_blank" rel="noreferrer">
+              View official Punjab Revenue Dept schedule ↗
             </a>
           ) : (
             <a href="https://www.mpigr.gov.in/" target="_blank" rel="noreferrer">View official MP IGRS guidance ↗</a>

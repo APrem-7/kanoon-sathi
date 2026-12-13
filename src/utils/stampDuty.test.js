@@ -28,6 +28,9 @@ import {
   getRajasthanBuyerCategories,
   getRajasthanEntriesByCategory,
   calculateRajasthanDuty,
+  getPunjabScheduleMeta,
+  getPunjabDeeds,
+  calculatePunjabDuty,
 } from './stampDuty.js';
 
 // Existing Delhi tests (updated to match current return shape)
@@ -705,7 +708,69 @@ assert.equal(rjMisc.stampDuty, 0);
 assert.equal(rjMisc.registrationFee, 200);
 assert.equal(rjMisc.total, 200);
 
+// ---------------------------------------------------------------------------
+// Punjab regression & boundary tests (Undated departmental PDF, Page 1)
+// ---------------------------------------------------------------------------
+const pbMeta = getPunjabScheduleMeta();
+assert.equal(pbMeta.totalDeeds, 16);
+assert.equal(pbMeta.effectiveDate, null);
+assert.equal(getPunjabDeeds().length, 16);
+
+// Hand-calculated Sale estimate at ₹50,00,000
+const pbSale50L = calculatePunjabDuty('1', { consideration: 5_000_000, collectorValue: 5_000_000, mutationRequired: false });
+assert.equal(pbSale50L.stampDuty, 250_000);
+assert.equal(pbSale50L.sic, 50_000);
+assert.equal(pbSale50L.registrationFee, 50_000);
+assert.equal(pbSale50L.facilitation, 5_000);
+assert.equal(pbSale50L.pidb, 50_000);
+assert.equal(pbSale50L.pasting, 200);
+assert.equal(pbSale50L.mutation, 0);
+assert.equal(pbSale50L.total, 405_200);
+
+// Sale facilitation slab boundaries & ₹2,00,000 RF ceiling & mutation ₹600
+assert.equal(calculatePunjabDuty('1', { consideration: 1_000_000, collectorValue: 0 }).facilitation, 1_000);
+assert.equal(calculatePunjabDuty('1', { consideration: 1_000_001, collectorValue: 0 }).facilitation, 3_000);
+assert.equal(calculatePunjabDuty('1', { consideration: 3_000_000, collectorValue: 0 }).facilitation, 3_000);
+assert.equal(calculatePunjabDuty('1', { consideration: 3_000_001, collectorValue: 0 }).facilitation, 5_000);
+const pbSale3Cr = calculatePunjabDuty('1', { consideration: 20_000_000, collectorValue: 30_000_000, mutationRequired: true });
+assert.equal(pbSale3Cr.sdBasis, 30_000_000);
+assert.equal(pbSale3Cr.registrationFee, 200_000); // capped at ₹2,00,000
+assert.equal(pbSale3Cr.mutation, 600);
+
+// Fixed-amount deeds (Items 2–7, 11)
+assert.equal(calculatePunjabDuty('2', {}).total, 700);
+assert.equal(calculatePunjabDuty('3', {}).total, 4_600);
+assert.equal(calculatePunjabDuty('4', {}).total, 6_600);
+assert.equal(calculatePunjabDuty('5', {}).total, 3_300);
+assert.equal(calculatePunjabDuty('6', {}).total, 3_600);
+assert.equal(calculatePunjabDuty('7', {}).total, 2_800);
+assert.equal(calculatePunjabDuty('11', {}).total, 4_700);
+
+// Mortgages (Items 8 & 9)
+const pbMortWithout = calculatePunjabDuty('8', { consideration: 1_000_000, collectorValue: 1_000_000 });
+assert.equal(pbMortWithout.stampDuty, 40_000);
+assert.equal(pbMortWithout.registrationFee, 10_000);
+assert.equal(pbMortWithout.facilitation, 1_000);
+assert.equal(pbMortWithout.total, 51_200);
+assert.equal(calculatePunjabDuty('9', { consideration: 1_000_000, collectorValue: 1_000_000 }).total, 50_700);
+
+// Leases (10.i–10.vi) with multiplier on both SD & RF bases + overlapping boundary check
+assert.equal(calculatePunjabDuty('10.i', { annualRent: 100_000 }).total, 5_700); // 4k + 1k + 500 + 200
+assert.equal(calculatePunjabDuty('10.ii', { averageAnnualRent: 100_000 }).total, 9_700); // 8k + 1k + 500 + 200
+assert.equal(calculatePunjabDuty('10.iii', { averageAnnualRent: 100_000 }).total, 4_700); // 3k + 1k + 500 + 200
+assert.equal(calculatePunjabDuty('10.iv', { averageAnnualRent: 100_000 }).total, 8_700); // (3%*200k=6k) + (1%*200k=2k) + 500 + 200
+assert.equal(calculatePunjabDuty('10.v', { averageAnnualRent: 100_000 }).total, 12_700); // 9k + 3k + 500 + 200
+assert.equal(calculatePunjabDuty('10.vi', { averageAnnualRent: 100_000 }).total, 16_700); // 12k + 4k + 500 + 200
+
+const pbLeaseOverlap = calculatePunjabDuty('10.ii', { leaseTermYears: 5, averageAnnualRent: 100_000, leaseBandConfirmed: false });
+assert.equal(pbLeaseOverlap.overlappingLeaseBand, true);
+assert.equal(pbLeaseOverlap.stampDuty, null);
+assert.equal(pbLeaseOverlap.total, null);
+
+// Missing inputs rejected
+assert.equal(calculatePunjabDuty('1', { consideration: '' }).ok, false);
+
 // Switching back to Telangana still returns its own rates
 assert.equal(calculateTelanganaDuty(5_000_000, 0, 'Sale', 'Sale Deed (in Gram Panchayath)').stampDuty, 275_000);
 
-console.log('All stampDuty tests passed (Delhi, Telangana, 31 TN rules, UP 20 live examples, WB 13 expected examples + 47 rules, AP 115 docs + 30 rules + 237 portal quotes, UK 54 items + 86 rules + 9 examples, RJ 414 docs + 36 misc + 6 examples).');
+console.log('All stampDuty tests passed (Delhi, Telangana, 31 TN rules, UP 20 live examples, WB 13 expected examples + 47 rules, AP 115 docs + 30 rules + 237 portal quotes, UK 54 items + 86 rules + 9 examples, RJ 414 docs + 36 misc + 6 examples, PB 16 rules).');

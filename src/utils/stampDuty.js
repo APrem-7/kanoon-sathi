@@ -7,6 +7,7 @@ import wbSchedule from '../data/wb_schedule.json' with { type: 'json' };
 import apSchedule from '../data/ap_schedule.json' with { type: 'json' };
 import uttarakhandSchedule from '../data/uttarakhand_schedule.json' with { type: 'json' };
 import rajasthanSchedule from '../data/rajasthan_schedule.json' with { type: 'json' };
+import punjabSchedule from '../data/punjab_schedule.json' with { type: 'json' };
 
 export function calculateDelhiDuty(consideration, circleValue, buyer) {
   const assessableValue = Math.max(consideration, circleValue || 0);
@@ -3018,5 +3019,143 @@ export function calculateRajasthanDuty(entryId, inputs = {}) {
     csiNote,
     inspectionStatus,
     verificationReasons,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Punjab (Department PDF page 1 — Document wise Detail of Stamp Duty)
+// ---------------------------------------------------------------------------
+
+export function getPunjabScheduleMeta() {
+  return {
+    departmentPage: punjabSchedule.source?.department_page || 'https://revenue.punjab.gov.in/?q=stamp-dutymutationregistration-other-fees',
+    officialPdf: punjabSchedule.source?.official_pdf || 'https://revenue.punjab.gov.in/sites/default/files/Document%20wise%20Detail%20of%20Stamp%20Duty.pdf',
+    pdfPages: punjabSchedule.source?.pdf_pages || 1,
+    effectiveDate: punjabSchedule.source?.effective_date || null,
+    totalDeeds: punjabSchedule.deed_rules.length,
+  };
+}
+
+export function getPunjabDeeds() {
+  return punjabSchedule.deed_rules;
+}
+
+export function getPunjabDeedByItem(sourceItem) {
+  return punjabSchedule.deed_rules.find((r) => r.source_item === String(sourceItem)) || null;
+}
+
+export function calculatePunjabDuty(sourceItem, inputs = {}) {
+  const rule = getPunjabDeedByItem(sourceItem);
+  if (!rule) {
+    return { ok: false, error: `Unknown Punjab deed item: ${sourceItem}` };
+  }
+
+  const mutationRequired = Boolean(inputs.mutationRequired);
+  const mutation = mutationRequired ? rule.mutation_if_required_inr : 0;
+  const pasting = rule.pasting_inr;
+
+  let stampDuty = null;
+  let sic = null;
+  let pidb = null;
+  let registrationFee = null;
+  let facilitation = rule.facilitation_inr;
+  let sdBasis = null;
+  let rfBasis = null;
+  let sdNote = '';
+  let rfNote = '';
+  let overlappingLeaseBand = false;
+
+  if (rule.duty_basis === 'Higher of consideration and collector value') {
+    const consParsed = parseOptionalNonNegative(inputs.consideration, 'consideration');
+    if (!consParsed.ok) return consParsed;
+    const collParsed = parseOptionalNonNegative(inputs.collectorValue, 'collector value');
+    if (!collParsed.ok) return collParsed;
+    if (!consParsed.provided || !collParsed.provided) {
+      return { ok: false, error: 'Please enter both consideration and collector value.' };
+    }
+    const assessed = Math.max(consParsed.value, collParsed.value);
+    if (assessed <= 0) {
+      return { ok: false, error: 'At least one of consideration or collector value must be greater than ₹0.' };
+    }
+    sdBasis = assessed;
+    rfBasis = assessed;
+    stampDuty = multiplyRateNearestRupee(assessed, rule.duty_rate);
+    sdNote = `${Number((rule.duty_rate * 100).toFixed(2))}% of ₹${assessed.toLocaleString('en-IN')}`;
+    sic = rule.sic_rate !== null ? multiplyRateNearestRupee(assessed, rule.sic_rate) : null;
+    pidb = rule.pidb_rate !== null ? multiplyRateNearestRupee(assessed, rule.pidb_rate) : null;
+
+    const rfRaw = multiplyRateNearestRupee(assessed, rule.rf_rate);
+    registrationFee = rule.rf_ceiling_inr !== null ? Math.min(rfRaw, rule.rf_ceiling_inr) : rfRaw;
+    rfNote = rule.rf_ceiling_inr !== null
+      ? `min(${Number((rule.rf_rate * 100).toFixed(2))}%, ₹${rule.rf_ceiling_inr.toLocaleString('en-IN')})`
+      : `${Number((rule.rf_rate * 100).toFixed(2))}%`;
+
+    if (rule.source_item === '1') {
+      facilitation = assessed <= 1_000_000 ? 1000 : assessed <= 3_000_000 ? 3000 : 5000;
+    }
+  } else if (rule.source_item.startsWith('10.')) {
+    const termParsed = parseOptionalNonNegative(inputs.leaseTermYears, 'lease term (years)');
+    if (!termParsed.ok) return termParsed;
+    if (termParsed.provided && [5, 10, 20, 30].includes(termParsed.value) && !inputs.leaseBandConfirmed) {
+      overlappingLeaseBand = true;
+      sdNote = `Needs official verification (exact ${termParsed.value}-year term falls on overlapping printed bands)`;
+      rfNote = 'Needs official verification (confirm overlapping lease band)';
+    } else {
+      const aarParsed = parseOptionalNonNegative(inputs.averageAnnualRent, 'average annual rent');
+      if (!aarParsed.ok) return aarParsed;
+      const rentParsed = parseOptionalNonNegative(inputs.annualRent, 'annual rent');
+      if (!rentParsed.ok) return rentParsed;
+
+      if (rule.source_item === '10.i') {
+        if (!rentParsed.provided) return { ok: false, error: 'Please enter annual rent.' };
+        sdBasis = rentParsed.value * rule.basis_multiplier;
+        rfBasis = rentParsed.value * rule.basis_multiplier;
+      } else {
+        if (!aarParsed.provided) return { ok: false, error: 'Please enter average annual rent.' };
+        const rfRent = rentParsed.provided ? rentParsed.value : aarParsed.value;
+        sdBasis = aarParsed.value * rule.basis_multiplier;
+        rfBasis = rfRent * rule.basis_multiplier;
+      }
+      stampDuty = multiplyRateNearestRupee(sdBasis, rule.duty_rate);
+      registrationFee = multiplyRateNearestRupee(rfBasis, rule.rf_rate);
+      sdNote = `${Number((rule.duty_rate * 100).toFixed(2))}% of ₹${sdBasis.toLocaleString('en-IN')}${rule.basis_multiplier > 1 ? ` (×${rule.basis_multiplier})` : ''}`;
+      rfNote = `${Number((rule.rf_rate * 100).toFixed(2))}% of ₹${rfBasis.toLocaleString('en-IN')}${rule.basis_multiplier > 1 ? ` (×${rule.basis_multiplier})` : ''}`;
+    }
+  } else {
+    // Fixed-amount deeds (Items 2–7, 11)
+    stampDuty = rule.duty_fixed_inr;
+    registrationFee = rule.rf_fixed_inr;
+    sdNote = stampDuty === 0 ? 'Nil (₹0)' : `Fixed ₹${stampDuty.toLocaleString('en-IN')}`;
+    rfNote = registrationFee === 0 ? 'Nil (₹0)' : `Fixed ₹${registrationFee.toLocaleString('en-IN')}`;
+  }
+
+  const allReady = stampDuty !== null && registrationFee !== null;
+  const total = allReady
+    ? stampDuty + (sic ?? 0) + registrationFee + facilitation + (pidb ?? 0) + pasting + mutation
+    : null;
+
+  return {
+    ok: true,
+    state: 'punjab',
+    sourceItem: rule.source_item,
+    pdfPage: rule.pdf_page,
+    deed: rule.deed,
+    rule,
+    sdBasis,
+    rfBasis,
+    stampDuty,
+    sic,
+    pidb,
+    registrationFee,
+    facilitation,
+    pasting,
+    mutation,
+    total,
+    sdNote,
+    rfNote,
+    overlappingLeaseBand,
+    effectiveDate: null,
+    departmentPage: punjabSchedule.source?.department_page,
+    officialPdf: punjabSchedule.source?.official_pdf,
   };
 }
