@@ -1,0 +1,2287 @@
+{
+  "source": {
+    "workbook": "media_1797067009149_00de9e69.xlsx",
+    "imported_at": "2026-12-12T09:17:34.942Z"
+  },
+  "start_here": {
+    "Source checked": "2026-12-12",
+    "Coverage": "54 numbered entries from the department’s schedule. Items 1–43 cover instruments, and 44–54 cover services, searches, copies and marriage registration.",
+    "Workbook status": "Reviewed schedule and notice index match.",
+    "Estimator": "Edit the two blue cells on Sale estimate. For other instruments use Rules with the official wording in Published schedule.",
+    "How to read rates": "Rates are decimal fractions stored as percentages. Caps, stepped charges, fee bases and exceptions are separate. An empty number is unspecified. Read the expression and conditions before calculating.",
+    "2025 fee ceiling": "Notification 1 substitutes ₹50,000 for the ₹25,000 ceiling in clause (a) of the 14 September 2015 registration-fee notification, from Gazette publication. The older text is preserved on Published schedule. Stamp-duty caps and fixed registration fees retain their own terms.",
+    "Female buyer concession": "The schedule shows 3.75% for the eligible value up to ₹25 lakh and 5% thereafter. Check eligibility and prior use under the July 2017 order. Mixed ownership or uncertain prior entitlement requires review.",
+    "Valuation": "Supply an assessed chargeable value. District-level land and circle-rate valuations are outside this workbook. Do not assume the stated price is already the assessed value.",
+    "Rebates": "The source includes conditional relief, including disaster relief and scheme-specific orders. Notice index also includes historical, superseded and administrative entries. Confirm eligibility and the relevant date before applying a rebate.",
+    "Examples": "Examples are arithmetic checks from the schedule and amendments. No live calculator quotes were used."
+  },
+  "rules": [
+    {
+      "item": 1,
+      "rule_id": "sale",
+      "case": "Immovable property • ordinary",
+      "duty_basis": "Chargeable property value",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × value",
+      "registration_fee": "min(2% × registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": "Notice 11.7"
+    },
+    {
+      "item": 1,
+      "rule_id": "sale_woman",
+      "case": "Eligible woman • individually or jointly",
+      "duty_basis": "Eligible value attributable to buyer",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "3.75% on first ₹25 lakh and 5% on excess",
+      "registration_fee": "min(2% × registration value, ₹50,000)",
+      "eligibility_notes": "Up to two lifetime uses under the 2017 order, subject to its prior-use condition. For joint sales verify attribution and each purchaser’s eligibility.",
+      "additional_source": "Notice 17.3"
+    },
+    {
+      "item": 1,
+      "rule_id": "sale_movable",
+      "case": "Movable property",
+      "duty_basis": "Subject amount",
+      "rate": 0.02,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "2% × amount",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 1,
+      "rule_id": "family_coowners",
+      "case": "Qualifying family co-owners with specified shares",
+      "duty_basis": "Qualifying transfer value",
+      "rate": 0.0025,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": 1000,
+      "duty_calculation": "min(0.25% × value, ₹1,000)",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": "Father, mother, spouse, son, daughter, daughter-in-law, brother, sister or grandchild under schedule item 1.",
+      "additional_source": "Notice 11.4"
+    },
+    {
+      "item": 2,
+      "rule_id": "auction",
+      "case": "Original sale certificate",
+      "duty_basis": "Auction consideration",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × auction consideration",
+      "registration_fee": "min(2% × auction consideration, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 3,
+      "rule_id": "agreement",
+      "case": "Immovable property sale agreement without possession under item 3(i)",
+      "duty_basis": "Consideration in agreement",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹40 × ceiling(half the consideration / ₹1,000)",
+      "registration_fee": "2% × advance money. Confirm fee ceiling for this branch.",
+      "eligibility_notes": null,
+      "additional_source": "Notice 17.1"
+    },
+    {
+      "item": 3,
+      "rule_id": "agreement_possession",
+      "case": "Sale agreement with possession delivered",
+      "duty_basis": "Conveyance basis",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "Apply Article 23 subject to eligibility",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 3,
+      "rule_id": "rera_agreement",
+      "case": "Qualifying promoter-to-allottee immovable property agreement under RERA 2016",
+      "duty_basis": "Classification required",
+      "rate": null,
+      "fixed_duty_inr": 1000,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹1,000",
+      "registration_fee": "Determine registration fee separately.",
+      "eligibility_notes": "Special rule for this qualifying agreement from Gazette publication. Apply before the ordinary agreement rule.",
+      "additional_source": "Notice 25.3"
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_short",
+      "case": "Rent only, term ≤1 year",
+      "duty_basis": "Total rent",
+      "rate": 0.02,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "2% × total rent",
+      "registration_fee": "min(2% × total rent, ₹50,000)",
+      "eligibility_notes": "Check building/flat and prior stamped agreement provisos first.",
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_5",
+      "case": "Rent only, 1 < years ≤ 5",
+      "duty_basis": "Average annual rent (AAR)",
+      "rate": 0.02,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "2% × 3 × AAR",
+      "registration_fee": "min(2% × 1 × AAR, ₹50,000)",
+      "eligibility_notes": "Check special flat and prior-agreement clauses first.",
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_10",
+      "case": "Rent only, 5 < years ≤ 10",
+      "duty_basis": "Average annual rent (AAR)",
+      "rate": 0.02,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "2% × 4 × AAR",
+      "registration_fee": "min(2% × 1 × AAR, ₹50,000)",
+      "eligibility_notes": "Check special flat and prior-agreement clauses first.",
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_20",
+      "case": "Rent only, 10 < years ≤ 20",
+      "duty_basis": "Average annual rent (AAR)",
+      "rate": 0.02,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "2% × 5 × AAR",
+      "registration_fee": "min(2% × 1 × AAR, ₹50,000)",
+      "eligibility_notes": "Check special flat and prior-agreement clauses first.",
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_30",
+      "case": "Rent only, 20 < years ≤ 30",
+      "duty_basis": "Average annual rent (AAR)",
+      "rate": 0.02,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "2% × 6 × AAR",
+      "registration_fee": "min(2% × 3 × AAR, ₹50,000)",
+      "eligibility_notes": "Check special flat and prior-agreement clauses first.",
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_long",
+      "case": "Rent only, >30 years, indefinite or perpetual",
+      "duty_basis": "Property market value",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × market value",
+      "registration_fee": "Use term-specific fee basis in item 4.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_premium",
+      "case": "Premium/fine/advance only, no rent, ≤30 years",
+      "duty_basis": "Premium, fine or advance",
+      "rate": 0.02,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "2% × amount",
+      "registration_fee": "See item 4 fee column.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_premium_long",
+      "case": "Premium/fine/advance only, >30 years",
+      "duty_basis": "Property market value",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × market value",
+      "registration_fee": "See item 4 fee column.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_both",
+      "case": "Premium/fine/advance plus rent, ≤30 years",
+      "duty_basis": "Upfront amount and rental basis",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "2% × upfront amount + applicable rent-only duty",
+      "registration_fee": "See item 4, including upfront amount in fee valuation.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_both_long",
+      "case": "Premium/fine/advance plus rent, >30 years",
+      "duty_basis": "Property market value",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × market value",
+      "registration_fee": "See item 4 fee column.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_prior",
+      "case": "Qualifying lease under previously ad valorem stamped agreement",
+      "duty_basis": "Otherwise payable duty",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": 50,
+      "duty_calculation": "min(otherwise payable duty, ₹50)",
+      "registration_fee": "See item 4 fee column.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 4,
+      "rule_id": "lease_flat",
+      "case": "Building/flat proviso, ≤5 years",
+      "duty_basis": "Total rent plus fine, premium or advance",
+      "rate": 0.02,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": 10000,
+      "duty_calculation": "2% of basis, ₹100 minimum and ₹10,000 maximum, round upward to ₹10",
+      "registration_fee": "See item 4 fee column.",
+      "eligibility_notes": "Text omits words describing scope. Verify the instrument qualifies before applying.",
+      "additional_source": null
+    },
+    {
+      "item": 5,
+      "rule_id": "mortgage_with",
+      "case": "Possession given or agreed",
+      "duty_basis": "Amount secured",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × amount secured",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": "Check agricultural and scheme exemptions.",
+      "additional_source": null
+    },
+    {
+      "item": 5,
+      "rule_id": "mortgage_without",
+      "case": "Possession neither given nor agreed",
+      "duty_basis": "Amount secured",
+      "rate": 0.07,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "7% × amount secured",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": "Check agricultural and scheme exemptions.",
+      "additional_source": null
+    },
+    {
+      "item": 5,
+      "rule_id": "agri_loan",
+      "case": "Farmer, agricultural work, loan ≤ ₹10 lakh, qualifying mortgage or agricultural-land declaration",
+      "duty_basis": "Institution and loan purpose",
+      "rate": null,
+      "fixed_duty_inr": 0,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹0 stamp duty if eligibility established",
+      "registration_fee": "Determine fee independently.",
+      "eligibility_notes": "Bank, cooperative society, land development bank, rural bank or voluntary organisation as stated in the order.",
+      "additional_source": "Notice 24.5"
+    },
+    {
+      "item": 6,
+      "rule_id": "bond_small",
+      "case": "Amount ≤₹100",
+      "duty_basis": "Fixed by band",
+      "rate": null,
+      "fixed_duty_inr": 10,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹10",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 6,
+      "rule_id": "bond_other",
+      "case": "Amount >₹100",
+      "duty_basis": "Amount of instrument",
+      "rate": 0.04,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "4% per schedule. Confirm treatment of additional ₹1,000 or part.",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 7,
+      "rule_id": "bill_1",
+      "case": "Bill payable otherwise than on demand, ≤3 months",
+      "duty_basis": "Bill amount",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "Up to ₹500: ₹1.25. Above ₹500: ₹2.5 per ₹1,000 or part.",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 7,
+      "rule_id": "bill_2",
+      "case": "Bill payable otherwise than on demand, >3 to 6 months",
+      "duty_basis": "Bill amount",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "Up to ₹500: ₹2.5. Above ₹500: ₹5 per ₹1,000 or part.",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 7,
+      "rule_id": "bill_3",
+      "case": "Bill payable otherwise than on demand, >6 to 9 months",
+      "duty_basis": "Bill amount",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "Up to ₹500: ₹3.75. Above ₹500: ₹7.5 per ₹1,000 or part.",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 7,
+      "rule_id": "bill_4",
+      "case": "Bill payable otherwise than on demand, >9 to 12 months",
+      "duty_basis": "Bill amount",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "Up to ₹500: ₹5. Above ₹500: ₹10 per ₹1,000 or part.",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 7,
+      "rule_id": "bill_5",
+      "case": "Bill payable otherwise than on demand, >12 months",
+      "duty_basis": "Bill amount",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "Up to ₹500: ₹10. Above ₹500: ₹20 per ₹1,000 or part.",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 8,
+      "rule_id": "receipt",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 1,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹1",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 9,
+      "rule_id": "poa_1",
+      "case": "Single transaction, presentation or admission of execution",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 10,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹10",
+      "registration_fee": "₹10",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 9,
+      "rule_id": "poa_2",
+      "case": "Other single transaction",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 20,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹20",
+      "registration_fee": "₹10",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 9,
+      "rule_id": "poa_3",
+      "case": "General/multiple transactions, ≤5 persons",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 50,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹50",
+      "registration_fee": "₹50",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 9,
+      "rule_id": "poa_4",
+      "case": "General/multiple transactions, intermediate band up to 10 persons",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 100,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹100",
+      "registration_fee": "₹50",
+      "eligibility_notes": "Verify intermediate band lower limit in Article 48.",
+      "additional_source": null
+    },
+    {
+      "item": 9,
+      "rule_id": "poa_sale",
+      "case": "Authority for consideration to sell immovable property",
+      "duty_basis": "Consideration",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × consideration",
+      "registration_fee": "Confirm fee basis and any applicable ceiling in the fee table.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 9,
+      "rule_id": "poa_irrevocable",
+      "case": "Irrevocable authority to sell immovable property",
+      "duty_basis": "Property market value",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × market value",
+      "registration_fee": "Confirm fee basis and any applicable ceiling in the fee table.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 9,
+      "rule_id": "poa_person",
+      "case": "General authority to more than 10 persons",
+      "duty_basis": "Persons authorised",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹10 × persons",
+      "registration_fee": "₹50",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 10,
+      "rule_id": "exchange",
+      "case": "Exchange of properties",
+      "duty_basis": "Highest-valued property",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × highest value",
+      "registration_fee": "Confirm fee basis and any applicable ceiling in the fee table.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 11,
+      "rule_id": "gift",
+      "case": "General gift",
+      "duty_basis": "Immovable property value",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × value",
+      "registration_fee": "Confirm fee basis and any applicable ceiling in the fee table.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 11,
+      "rule_id": "gift_family",
+      "case": "Qualifying family gift",
+      "duty_basis": "Immovable property value",
+      "rate": 0.01,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "1% × value",
+      "registration_fee": "Confirm fee basis and any applicable ceiling in the fee table.",
+      "eligibility_notes": "Father, mother, spouse, son, daughter, daughter-in-law, brother, sister or grandchild under schedule item 1.",
+      "additional_source": null
+    },
+    {
+      "item": 12,
+      "rule_id": "will",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 0,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹0",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 13,
+      "rule_id": "adoption",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 100,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹100",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 14,
+      "rule_id": "award",
+      "case": "Valuable subject matter",
+      "duty_basis": "Award value",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "4% on first ₹1,000 plus ₹10 per additional ₹1,000 or part.",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 14,
+      "rule_id": "award_unvalued",
+      "case": "Subject matter incapable of valuation",
+      "duty_basis": "Fixed basis ₹1,000",
+      "rate": null,
+      "fixed_duty_inr": 40,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹40",
+      "registration_fee": "Confirm fee basis and any applicable ceiling in the fee table.",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 15,
+      "rule_id": "partition",
+      "case": "Ordinary partition",
+      "duty_basis": "Separated shares excluding one largest share",
+      "rate": 0.07,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "7% × separated shares",
+      "registration_fee": "min(2% × largest remaining share, ₹50,000)",
+      "eligibility_notes": "See prior-duty credit, ₹10 minimum after credit, and revenue-settled land provisions.",
+      "additional_source": null
+    },
+    {
+      "item": 15,
+      "rule_id": "partition_family_up_to_10cr",
+      "case": "Qualifying family, specified municipal/cantonment/industrial area, instrument ≤ ₹10 crore",
+      "duty_basis": "Applicable family partition or settlement value",
+      "rate": 0.005,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": 100000,
+      "duty_calculation": "min(0.5% × basis, ₹100,000)",
+      "registration_fee": "min(2% × largest remaining share, ₹50,000)",
+      "eligibility_notes": "Father, mother, spouse, son, daughter, daughter-in-law, brother, sister or grandchild under schedule item 1.",
+      "additional_source": null
+    },
+    {
+      "item": 15,
+      "rule_id": "partition_family_over_10cr",
+      "case": "Qualifying family, specified municipal/cantonment/industrial area, instrument > ₹10 crore",
+      "duty_basis": "Applicable family partition or settlement value",
+      "rate": 0.005,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": 300000,
+      "duty_calculation": "min(0.5% × basis, ₹300,000)",
+      "registration_fee": "min(2% × largest remaining share, ₹50,000)",
+      "eligibility_notes": "Father, mother, spouse, son, daughter, daughter-in-law, brother, sister or grandchild under schedule item 1.",
+      "additional_source": null
+    },
+    {
+      "item": 15,
+      "rule_id": "partition_family_outside",
+      "case": "Qualifying family, outside specified urban/cantonment/industrial areas",
+      "duty_basis": "Applicable partition value",
+      "rate": 0.0025,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": 25000,
+      "duty_calculation": "min(0.25% × value, ₹25,000)",
+      "registration_fee": "min(2% × largest remaining share, ₹50,000)",
+      "eligibility_notes": "₹25,000 is a stamp-duty cap and remains distinct from the registration-fee ceiling.",
+      "additional_source": null
+    },
+    {
+      "item": 16,
+      "rule_id": "partnership",
+      "case": "Partnership, article 46A",
+      "duty_basis": "Fixed basis ₹10,000 in schedule",
+      "rate": null,
+      "fixed_duty_inr": 700,
+      "duty_cap_inr": null,
+      "duty_calculation": "7% × ₹10,000 = ₹700",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 17,
+      "rule_id": "release_low",
+      "case": "Claim ≤₹2,500",
+      "duty_basis": "Claim value",
+      "rate": 0.07,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "7% × claim",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 17,
+      "rule_id": "release_high",
+      "case": "Claim >₹2,500",
+      "duty_basis": "Fixed basis ₹3,000",
+      "rate": null,
+      "fixed_duty_inr": 210,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹210",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 18,
+      "rule_id": "settlement_family_up_to_10cr",
+      "case": "Qualifying family, instrument ≤ ₹10 crore",
+      "duty_basis": "Applicable family partition or settlement value",
+      "rate": 0.005,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": 100000,
+      "duty_calculation": "min(0.5% × basis, ₹100,000)",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": "Father, mother, spouse, son, daughter, daughter-in-law, brother, sister or grandchild under schedule item 1.",
+      "additional_source": null
+    },
+    {
+      "item": 18,
+      "rule_id": "settlement_family_over_10cr",
+      "case": "Qualifying family, instrument > ₹10 crore",
+      "duty_basis": "Applicable family partition or settlement value",
+      "rate": 0.005,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": 300000,
+      "duty_calculation": "min(0.5% × basis, ₹300,000)",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": "Father, mother, spouse, son, daughter, daughter-in-law, brother, sister or grandchild under schedule item 1.",
+      "additional_source": null
+    },
+    {
+      "item": 18,
+      "rule_id": "settlement",
+      "case": "General settlement",
+      "duty_basis": "Value settled",
+      "rate": 0.07,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "7% × value",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 19,
+      "rule_id": "trust",
+      "case": "Ordinary declaration of trust",
+      "duty_basis": "Trust value",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "7% on first ₹10,000 + ₹10 per additional ₹1,000 or part",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 20,
+      "rule_id": "bond_20_low",
+      "case": "Amount secured ≤₹100",
+      "duty_basis": "Fixed by band",
+      "rate": null,
+      "fixed_duty_inr": 10,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹10",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 20,
+      "rule_id": "bond_20_high",
+      "case": "Amount secured >₹100",
+      "duty_basis": "Fixed by band",
+      "rate": null,
+      "fixed_duty_inr": 100,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹100",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 21,
+      "rule_id": "hire_purchase",
+      "case": "Hire-purchase agreement",
+      "duty_basis": "Applicable lease basis",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "Apply corresponding lease rule",
+      "registration_fee": "As for lease",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 22,
+      "rule_id": "apprentice",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 20,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹20",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 23,
+      "rule_id": "acknowledgment",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 10,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹10",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 24,
+      "rule_id": "affidavit",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 10,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹10",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 25,
+      "rule_id": "authenticated_poa",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 50,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹50",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 26,
+      "rule_id": "memorandum_500",
+      "case": "Accompanied by qualifying articles of association",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 500,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹500",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 26,
+      "rule_id": "memorandum_1000",
+      "case": "Otherwise",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 1000,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹1000",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 27,
+      "rule_id": "reconveyance",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 50,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹50",
+      "registration_fee": "₹50",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 28,
+      "rule_id": "rectification",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 100,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹100",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 29,
+      "rule_id": "respondentia",
+      "case": "Respondentia bond",
+      "duty_basis": "Debt secured",
+      "rate": 0.07,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "7% × debt secured",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 30,
+      "rule_id": "cancel_will",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 0,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹0",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 31,
+      "rule_id": "composition",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 50,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹50",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 32,
+      "rule_id": "counterpart",
+      "case": "Counterpart or duplicate",
+      "duty_basis": "Original duty and number of copies",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "For the other case ₹50. Check first branch in the underlying article.",
+      "registration_fee": "max(₹100, ₹2 per copy per document)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 33,
+      "rule_id": "customs",
+      "case": "Customs bond",
+      "duty_basis": "Chargeable bond value",
+      "rate": 0.07,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": 150,
+      "duty_calculation": "min(7% × value, ₹150)",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 34,
+      "rule_id": "debenture",
+      "case": "Two schedules printed under item 34",
+      "duty_basis": "Value and applicable instrument classification",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "Select the appropriate band from source item 34 only after confirming branch and rupee/paise units.",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 35,
+      "rule_id": "development",
+      "case": "Qualifying development agreement as described in item 35",
+      "duty_basis": "Land value",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × land value",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 36,
+      "rule_id": "dissolve_partnership",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 100,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹100",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 37,
+      "rule_id": "divorce",
+      "case": "Ordinary chargeable case",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 50,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹50",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 38,
+      "rule_id": "bond_38_low",
+      "case": "Amount secured ≤₹100",
+      "duty_basis": "Fixed by band",
+      "rate": null,
+      "fixed_duty_inr": 10,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹10",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 38,
+      "rule_id": "bond_38_high",
+      "case": "Amount secured >₹100",
+      "duty_basis": "Fixed by band",
+      "rate": null,
+      "fixed_duty_inr": 100,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹100",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 39,
+      "rule_id": "surrender",
+      "case": "Lease surrender",
+      "duty_basis": "Original lease duty",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "Round min(₹70, original lease duty) upward to a multiple of ₹10",
+      "registration_fee": "As for lease",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 40,
+      "rule_id": "share_warrant",
+      "case": "Share warrant",
+      "duty_basis": "Face amount or share value",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "See item 40 for each slab and additional ₹500 steps. Confirm rupee/paise units.",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 41,
+      "rule_id": "transfer_debenture",
+      "case": "Qualifying debentures, subject to section 8 exclusion",
+      "duty_basis": "Share value or debenture face amount",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹10 up to ₹500, ₹20 through ₹1,000, then ₹10 per additional ₹500 or part.",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 41,
+      "rule_id": "transfer_security",
+      "case": "Interest secured by bond, mortgage or insurance",
+      "duty_basis": "Duty on original instrument",
+      "rate": null,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": 100,
+      "duty_calculation": "min(original duty, ₹100)",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 41,
+      "rule_id": "transfer_administrator",
+      "case": "Property under Administrator General’s Act, section 25",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 100,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹100",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 41,
+      "rule_id": "transfer_trust",
+      "case": "Trust property transferred without consideration as specified",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 70,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹70",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 42,
+      "rule_id": "lease_transfer",
+      "case": "Transfer of lease",
+      "duty_basis": "Consideration for transfer",
+      "rate": 0.05,
+      "fixed_duty_inr": null,
+      "duty_cap_inr": null,
+      "duty_calculation": "5% × consideration",
+      "registration_fee": "min(2% × applicable registration value, ₹50,000)",
+      "eligibility_notes": null,
+      "additional_source": null
+    },
+    {
+      "item": 43,
+      "rule_id": "goods",
+      "case": "Goods value >₹100",
+      "duty_basis": "Fixed",
+      "rate": null,
+      "fixed_duty_inr": 10,
+      "duty_cap_inr": null,
+      "duty_calculation": "₹10",
+      "registration_fee": "₹100",
+      "eligibility_notes": null,
+      "additional_source": null
+    }
+  ],
+  "published_schedule": [
+    {
+      "item": 1,
+      "kind": "instrument",
+      "pdf_page": "1",
+      "document_or_service": "Registration of Conveyance, Sale Deed (Article - 23)",
+      "stamp_duty_published": "Immovable property In General 5%, but in Female Buyer 3.75% (upto 25 lakh there after 5 %). For Movable property stamp duty payable 2% on the amount which is subject of such deed.",
+      "registration_fee_published": "All non-testamentary instruments relating to Books 1 & 4 including sale certificates presented for registration in original 1. Where the value or consideration is expressed than 2% of the value or consideration is the proper fee chargeable, but the maximum fee chargeable under paragraph three will be just Rs.25000.",
+      "rebate_published": "1. 100% Rebate for each qualified beneficiary Disaster Affected People in 5 Districts (Uttarkashi,Chamoli,Pitho ragarh,Rudrapr ayag and Bageshwar), 2.State Government / State Government donated for the purpose of public institutions is provided free land and stamp duty is exempted on that land. In the member of the family when they are co-owners and in which there part is specified, then the stamp duty payble at 0.25% and maximum of Rs. 1000/- (family in relation to the doner for this purpose means father, mother, husband, wife, son, daughter , daughter in law, brothers , sisters & grand Children’s )"
+    },
+    {
+      "item": 2,
+      "kind": "instrument",
+      "pdf_page": "2",
+      "document_or_service": "Registration of Sale Certificate (Article - 18)",
+      "stamp_duty_published": "Market value are not applicable only sale consideration (auction amount) 5%",
+      "registration_fee_published": "All non-testamentary instruments relating to Books 1 & 4 including sale certificates presented for registration in original 1. Where the value or consideration is expressed than 2% of the value or consideration is the proper fee chargeable, but the maximum fee chargeable under paragraph three will be just Rs.25000.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 3,
+      "kind": "instrument",
+      "pdf_page": "2",
+      "document_or_service": "Registration of Agreement (Article - 5b-1)",
+      "stamp_duty_published": "(i) If relating to the sale of an immovable property where possession is not admitted to have been delivered, nor is agreed to be delivered without executing the conveyance – on each Rs. 1000/- or on the part there of Rs.40/- on one half the amount of consideration as set forth in the agreement. (ii) If the agreement relates to the property where the possession has been delivered, then the stamp duty payable according to the article 23 (conveyance)",
+      "registration_fee_published": "( i ) Payable 2% on advance money. ( ii ) All non-testamentary instruments relating to Books 1 & 4 including sale certificates presented for registration in original 1. Where the value or consideration is expressed than 2% of the value or consideration is the proper fee chargeable, but the maximum fee chargeable under paragraph three will be just Rs.25000.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 4,
+      "kind": "instrument",
+      "pdf_page": "3–4",
+      "document_or_service": "Registration of Lease (Article - 35-a)",
+      "stamp_duty_published": "1. Where the lease purports to be for a term not exceeding 1 year, stamp duty is 2% on the whole amount. 2. Where the lease purports to be for a term exceeding 1 year but not exceeding 5 years, stamp duty is 2% on a consideration equal to 3 times the amount or value of the average annual rent reserved. 3.Where the lease purports to be for a term exceeding 5 years but not exceeding 10 years, stamp duty is 2% on a consideration equal to 4 times the amount or value of the average annual rent reserved. 4.Where the lease purports to be for a term exceeding 10 years but not exceeding 20 years, stamp duty is 2% on a consideration equal to 5 times the amount or value of the average annual rent reserved. 5. Where the lease purports to be for a term exceeding 20 years but not exceeding 30 years, stamp duty is 2% on a consideration equal to 6 times the amount or value of the average annual rent reserved. 6. Where the lease purports to be for a term exceeding 30 years or in perpetuity or does not purports to be for any definite term, stamp duty is 5% on a consideration equal to market value of the property which is the subject of lease. 7. Where the lease is granted for a fine or premium, or for money advanced and where no rent is reserved a. Where the lease purports to be for a term not exceeding 30 years, stamp duty payable 2% on a consideration equal to the amount or value of such fine or premium or advance as set forth in the lease. b. Where the lease purports to be for a term exceeding 30 years, stamp duty payable 5% on a consideration equal to market value of the property which is the subject of lease. 8. Where the lease is granted for a fine or premium, or for money advanced in addition to rent reserved a. Where the lease purports to be for a term not exceeding 30 years, stamp duty payable 2% on a consideration equal to the amount or value of such fine or premium or advance as set forth in the lease in addition to the duty which would have been payable on such lease. If no fine or premium or advance had been paid, or delivered. Provided that in a case when an agreement to lease is stamped with the ad valorem stamp required for lease, and a lease in pursuance of such agreement is subsequently executed, the duty on such lease shall not exceed Rs.50/- provided further that where the lease purports to ……. of a building flat for a term not exceeding 5 years, the duty shall subject to a minimum of Rs. 100/- and a maximum of Rs. 10,000/- be chargeable at the rate of 2% of the whole amount of the rent which would be paid or delivered for the entire term of the lease and the amount of fine or premium or money advanced if any, as forth in the lease and it shall be rounded off to the next multiple of Rs. 10/-. Where the lease purports to be for a term exceeding 30 years. Stamp duty payable 5 % on a consideration equal to market value of the property which is the subject of lease",
+      "registration_fee_published": "1. The total rent for the whole term when the lease is for 1 year or less, regn Fee payable 2% on total rental value, but maximum of Rs.25,000/-. 2. The Annual average rent (AAR) when the lease is for a definite period exceeding 1 year upto 20 years, regn fee payable 2% on whole amount of annual average rent, but maximum of Rs.25,000/-. 3. Three years rental, when the lease is not for any definite term or is for a term exceeding 20 years upto 90 years,regn fees payable 2% on 3 times of annual average rent, but maximum of Rs.25,000/-. 4.One-fifth of the average rent payable for the first 50 years whan the lease is perpetual or proposed to confer hereditary rights on a tenant or is for a term exceeding 90 years, regn fees payable 2% on 1/5 of the average rent for first 50 years, but maximum of Rs.25,000/-. provided that where the lease is granted for a fine or premium or money advanced in addition to the rent reserved that amount shall also be included in the value.",
+      "rebate_published": "Circle Rates are not applicable for UP Finance Corporation, UP Housing Development Board, development authorities, industrial development authorities, District Industries Centres, State Industrial Development Corporation Sidcul and other state institutions / corporations to transfer the assets as determined / express the price value by the institutions (of the market value as would be allowed), but the above mentioned institutions were performed by evaluating the performance of instruments dates will be less than the rates determined by the institutions."
+    },
+    {
+      "item": 5,
+      "kind": "instrument",
+      "pdf_page": "4",
+      "document_or_service": "Registratio n of Mortgage Deed (Article - 40)",
+      "stamp_duty_published": "1. When possession of the property or any part of the property comprised in such deed is given by the mortgagor or agreed to be given, stamp duty payable 5% on a consideration equal to the amount secured by such deed. 2. When possession is not given or agreed to be given as aforesaid, stamp duty payable 7% on the amount secured by such deed.",
+      "registration_fee_published": "1.Regn fee payable 2% on the amount secured by such deed, but maximum of Rs.25,000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 6,
+      "kind": "instrument",
+      "pdf_page": "4",
+      "document_or_service": "Registration of Bond (Article - 15)",
+      "stamp_duty_published": "1. Where the amount or value does not exceed Rs.100/-, stamp duty payable Rs.10. 2. Where it exceeds Rs.100/- but does not exceed Rs.1000/- and for every additional Rs.1000/- or part thereof in excess of Rs.1000/- , stamp duty payable 4% on amount which is the subject of such deed.",
+      "registration_fee_published": "1.Regn fee payable 2% on the amount secured by such deed, but maximum of Rs.25,000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 7,
+      "kind": "instrument",
+      "pdf_page": "5",
+      "document_or_service": "Registration of Bill of Exchange (Article - 13)",
+      "stamp_duty_published": "1.Where payable otherwise than on demand (a) Where payable not more than 3 months after date or sight, if the amount of the bill does not exceed Rs.500/-, stamp duty payable Rs.1.25/-. If it exceeds Rs.500/- but does not exceed Rs.1000/- and for every additional Rs.1000/- or part thereof in excess of Rs.1000/-, stamp duty payable Rs.2.50/- only. (b) Where payable more than 3 months but not more than 6 months after date or sight, if the amount of the bill does not exceed Rs.500/-, stamp duty payable Rs.2.50/-. If it ecxeeds Rs.500/- but does not exceed Rs.1000/- and for every additional Rs.1000/- or part thereof in excess of Rs.1000/-, stamp duty payable Rs.5/- only. (c) Where payable more than 6 months but not more than 9 months after date or sight, if the amount of the bill does not exceed Rs.500/-, stamp duty payable Rs.3.75/-. If it ecxeeds Rs.500/- but does not exceed Rs.1000/- and for every additional Rs.1000/- or part thereof in excess of Rs.1000/-, stamp duty payable Rs.7.50/- only. (d) Where payable more than 9 months but not more than 1 year after date or sight, if the amount of the bill does not exceed Rs.500/-, stamp duty payable Rs.5/-. If it ecxeeds Rs.500/- but does not exceed Rs 1000 and for every additional Rs 1000 or part there of in excess of Rs 1000 Stamp duty payable Rs 10 only (2) Where payable at more than one year after date or sight – if the amount of the bill does not exceed Rs 500 , Stamp duty payable Rs 10 , if it exceeds Rs 500 but does not exceed Rs 1000 and for every additional Rs 1000 or part there of in excess of Rs 1000 , Stamp duty payable Rs 20 .",
+      "registration_fee_published": "1.Regn fee chargeable 2% of the amount of bill , but the maximum fee chargeable will be Rs.25000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 8,
+      "kind": "instrument",
+      "pdf_page": "6",
+      "document_or_service": "Registration of Receipt (Article - 53)",
+      "stamp_duty_published": "1.Stamp duty only Rs.1/-.",
+      "registration_fee_published": "1.Regn fee is Rs.100/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 9,
+      "kind": "instrument",
+      "pdf_page": "6",
+      "document_or_service": "Registration of Power of Attorney (Article - 48)",
+      "stamp_duty_published": "1. When executed for the sole purpose of procuring the registration of 1 or more documents in relation to a single transaction or for admitting execution of one or more such documents, stamp duty payable Rs.10 only. 2. When authorizing one person or more to act in a single transaction other than the case mentioned in clause 1 ,stamp duty payable is Rs.20/-. 3. When authorizing not more than 5 persons to act jointly and severally in more than one transaction or generally, stamp duty payable is Rs.50/-. 4. When authorizing not more than 5 but not more than 10 persons to act jointly and severally in more than one transaction or generally,stamp duty payable is Rs.100/-. 5. When given for consideration and authorizing the attorney to sell any immovable property, stamp duty payable 5% on the amount of consideration. 6. When irrevocable authurity is given to the attorney to sell immovable property, stamp duty chargeable 5% on the market value of the property forming subject matter of such authority. 7. When authorizing more than 10 persons to act jointly and severally in more than one transaction or generally Stamp duty payable Rs10 for each person authorized",
+      "registration_fee_published": "1.Regn fee chargeable for clause 1 and 2 in stamp duty column is Rs.10 only. 2.Regn fee chargeable for clause 3,4 and 7 in stamp duty column is Rs.50 only. 3.Regn fee chargeable for clause 5 and 6 in stamp duty column is 2% on the amount of the consideration and on the market value of the property.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 10,
+      "kind": "instrument",
+      "pdf_page": "7",
+      "document_or_service": "Registration of Exchange of Property (Article - 31)",
+      "stamp_duty_published": "1.The stamp duty payable is 5% on a consideration equal to the value of the property of greatest value as set forth in such instruments.",
+      "registration_fee_published": "1.Regn fee chargeable 2% on the amount of the consideration and on the market value of the property of greatest value as set forth in such instruments..",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 11,
+      "kind": "instrument",
+      "pdf_page": "7",
+      "document_or_service": "Registration of Gift Immovable (Article - 33",
+      "stamp_duty_published": "1.In general the stamp duty payable is 5% on a consideration equal to the value of the property and 1% in family members. ( family - see serial no-1, page-1 )",
+      "registration_fee_published": "1.Regn fee chargeable 2% on the amount of the consideration and on the market value of the property.",
+      "rebate_published": "Rebate applicable with in the family"
+    },
+    {
+      "item": 12,
+      "kind": "instrument",
+      "pdf_page": "7",
+      "document_or_service": "Registration of Will",
+      "stamp_duty_published": "No stamp fee required.",
+      "registration_fee_published": "Regn fee payable is Rs.100/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 13,
+      "kind": "instrument",
+      "pdf_page": "7",
+      "document_or_service": "Registration of Deed of Adoption (Article - 3)",
+      "stamp_duty_published": "Stamp duty payable Rs.100/-.",
+      "registration_fee_published": "Regn fees payable is Rs.100/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 14,
+      "kind": "instrument",
+      "pdf_page": "7",
+      "document_or_service": "Registration of Arbitration and Award (Article - 12)",
+      "stamp_duty_published": "1.Where the amount or value of the property to which the award relates does not exceed Rs.1000/-, stamp duty payable is 4%. 2.If it exceeds Rs.1000/- for every additional Rs.1000/- or part thereof duty payable Rs.10. 3.Where the subject matter of award is incapable of valuation, duty payable is 4% for Rs.1000/-.",
+      "registration_fee_published": "Regn fees payable is Rs.2% the amount or value of the property to which the award, but maximum Rs.25000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 15,
+      "kind": "instrument",
+      "pdf_page": "8",
+      "document_or_service": "Registration of Partition Deed (Article - 45)",
+      "stamp_duty_published": "In General- 1.Stamp duty payable 7% on the amount of the value of the separated share or shares of the property. Note: The largest share remaining after the property is partitioned (or if there are 2 or more shares of equal value and not smaller than any of the other shares- than one of such equal shares) shall be deemed to be that from which the other shares are separated provided always that – (a.)When an instrument containing an agreement to divide the property to divide in severally is executed and a partition is affected in pursuance of such agreement. The duty chargeable upon the instrument affecting such partition, or upon the instrument, recording by way of declaration or otherwise, the terms of such partitionon, shall be reduced by the amount of duty paid in respect of the first instrument but shall not be less than Rs.10/-. (b.) Where land is held on revenue settlement, the value for the purposes of this article shall be deemed to be - i) 20 times the annual revenue, ii) 10 times the net profit that have arisen from the land during the year next before the date of partition. In Family = 1- With in the municipal limit, mahanagar palika, cantt,& industrial developed area payable stamp duty 0.5% maximum Rs. 1 lac on instrument valued upto Rs.10 crores and Rs. 3 lacs on instrument valued more than Rs. 10 crores. 2. Where the property is the outside of municipal limit, mahanagar palika, cantt,& industrial developed area than the stamp duty on the property relating to partition deed is chargeable 0.25% and a maximum of Rs. 25000/-",
+      "registration_fee_published": "In General- Regn fees chargeable 2% on the largest share remaining after the property is partitioned, but maximum Rs 25000.",
+      "rebate_published": "Rebate available within the family ( family - see serial no- 1, page-1 )"
+    },
+    {
+      "item": 16,
+      "kind": "instrument",
+      "pdf_page": "8",
+      "document_or_service": "Registration of Partnership (Article - 46 A)",
+      "stamp_duty_published": "Stamp duty payable 7% for Rs.10,000/-",
+      "registration_fee_published": "1.Regn fee payable 2% on the amount as set forth such deed, but maximum of Rs.25,000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 17,
+      "kind": "instrument",
+      "pdf_page": "9",
+      "document_or_service": "Registration of Release (Article - 55)",
+      "stamp_duty_published": "1. If the value or amount of the claim does not exceed Rs.2500/-, stamp duty payable 7 % on such amount or value. 2. In any other case stamp duty payable 7% for Rs.3000/-.",
+      "registration_fee_published": "Regn fees chargeable is Rs.100/- only.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 18,
+      "kind": "instrument",
+      "pdf_page": "9",
+      "document_or_service": "Registration of Settlement (Article - 58)",
+      "stamp_duty_published": "1.Stamp duty payable 7% for a sum equal to the amount or value of the property settled. 2.For Family Members, stamp duty payable as 0.5 % , maximum Rs. 1 lac on instruments valued up to Rs. 10 crore, and Rs. 3 lacs on instrument valued more than Rs. 10 crores. ( family - see serial no-1, page-1 )",
+      "registration_fee_published": "Regn fee chargeable 2% for a sum equal to the amount or value of the property setteled, but maximum Rs.25,000/-.",
+      "rebate_published": "Rebate available within the family"
+    },
+    {
+      "item": 19,
+      "kind": "instrument",
+      "pdf_page": "9",
+      "document_or_service": "Registration of Trust (Article - 64)",
+      "stamp_duty_published": "1.Where the amount or value does not exceed Rs.10,000/- stamp duty payable 7% 2. On Rs. 10,000 the duty payable 7% and on the renainder 10 rupees for every additional Rs 1000 or part there of.",
+      "registration_fee_published": "Regn fee chargeable 2% for a sum equal to the amount or value of the property setteled, but maximum Rs.25,000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 20,
+      "kind": "instrument",
+      "pdf_page": "9",
+      "document_or_service": "Registratio n of Security Bond (Article - 57)",
+      "stamp_duty_published": "1.Where the amount secured does not exceed Rs 100, stamp duty payble Rs 10 only. 2.In any other case stamp duty payble Rs 100",
+      "registration_fee_published": "Regn fee chargeable 2% for a sum equal to the amount or value of the property setteled, but maximum Rs.25,000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 21,
+      "kind": "instrument",
+      "pdf_page": "9",
+      "document_or_service": "Registration of Hire – Purchase Agreement",
+      "stamp_duty_published": "As Per Lease Agreement",
+      "registration_fee_published": "As Per Lease",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 22,
+      "kind": "instrument",
+      "pdf_page": "9",
+      "document_or_service": "Registratio n of Agreement of Apprentice ship (Article - 9)",
+      "stamp_duty_published": "Stamp Duty Payable Rs 20 Only.",
+      "registration_fee_published": "Registration Fees Chargable Rs 100 Only",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 23,
+      "kind": "instrument",
+      "pdf_page": "10",
+      "document_or_service": "Registration of Acknowledge ment (Article - 1)",
+      "stamp_duty_published": "Stamp Duty Payable Rs 10 Only.",
+      "registration_fee_published": "Registration Fees Chargable Rs 100 Only",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 24,
+      "kind": "instrument",
+      "pdf_page": "10",
+      "document_or_service": "Registration of Affidavit (Article - 4)",
+      "stamp_duty_published": "Stamp Duty Payable Rs 10 Only.",
+      "registration_fee_published": "Registration Fees Chargable Rs 100 Only",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 25,
+      "kind": "instrument",
+      "pdf_page": "10",
+      "document_or_service": "Registration of Authenticated Power of Attorney",
+      "stamp_duty_published": "Stamp Duty Payable Rs 50 Only.",
+      "registration_fee_published": "Registration Fees Chargeable Rs 100 Only",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 26,
+      "kind": "instrument",
+      "pdf_page": "10",
+      "document_or_service": "Registratio n of Memorand um of Association (Article - 39)",
+      "stamp_duty_published": "(a) If accompanied by articles of association under section 26 at the Indian Companies Act, 1956, stamp duty payable Rs. 500 only. (b) If not so accompanied. Stamp Duty Payable Rs 1000/- Only.",
+      "registration_fee_published": "Registration Fees Chargeable Rs 100 Only",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 27,
+      "kind": "instrument",
+      "pdf_page": "10",
+      "document_or_service": "Registratio n of Reconveya nce of mortgaged property (Article - 54)",
+      "stamp_duty_published": "Stamp duty payable Rs. 50/- only.",
+      "registration_fee_published": "Registration fee payable is Rs. 50/-",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 28,
+      "kind": "instrument",
+      "pdf_page": "11",
+      "document_or_service": "Registration of Rectification Deed (Article - 34 A)",
+      "stamp_duty_published": "Stamp duty payable Rs.100/- only.",
+      "registration_fee_published": "Regn fee payable is Rs.100/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 29,
+      "kind": "instrument",
+      "pdf_page": "11",
+      "document_or_service": "Registration of Respondetia Bond (Article - 56)",
+      "stamp_duty_published": "Stamp duty payable 7% on secured debt money.",
+      "registration_fee_published": "Regn fee payable is Rs.100/-",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 30,
+      "kind": "instrument",
+      "pdf_page": "11",
+      "document_or_service": "Registration of Cancellation of Will",
+      "stamp_duty_published": "No stamp duty required",
+      "registration_fee_published": "Regn fee payable is Rs.100/-",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 31,
+      "kind": "instrument",
+      "pdf_page": "11",
+      "document_or_service": "Registration of Composition Deed (Article - 22)",
+      "stamp_duty_published": "Stamp duty payable Rs.50/- only.",
+      "registration_fee_published": "Regn fee payable is Rs.100/-",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 32,
+      "kind": "instrument",
+      "pdf_page": "11",
+      "document_or_service": "Registration of Counterpart (Article - 25)",
+      "stamp_duty_published": "1. If the original was not chargeable with duty or if the duty with which it was chargeable does not exceed Rs.50. 2. If any other case Rs.50.",
+      "registration_fee_published": "Regn fee chargeable is Rs.2 per copy, but minimum Rs 100 for each document.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 33,
+      "kind": "instrument",
+      "pdf_page": "11",
+      "document_or_service": "Registratio n of Custom Bonds (Article - 26)",
+      "stamp_duty_published": "Subject to a maximum of Rs.150/- the stamp duty payable is 7%.",
+      "registration_fee_published": "Regn fee chargeable is Rs.100/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 34,
+      "kind": "instrument",
+      "pdf_page": "12",
+      "document_or_service": "Registration of Debenture (Article - 27)",
+      "stamp_duty_published": "1. Where the amount or value does not exceed Rs.10/-, stamp duty payable 20 paise and Rs.10 but not exceed Rs.50 duty 40 paise and Rs.50 but does not exceed Rs.100 duty 75 paise and Rs.100 but does not exceed Rs.200 duty Rs.1.50 paise and Rs.200 but does not exceed Rs.300 duty Rs.2.25 paise and Rs.300 but does not exceed Rs.400 duty Rs.3 and Rs.400 but does not exceed Rs.500 duty Rs.3.75 paise and Rs.500 but does not exceed Rs.600 duty Rs.4.50 paise and Rs.600 but does not exceed Rs.700 duty Rs.5.25 paise and Rs.700 but does not exceed Rs.800 duty Rs.6 and Rs.800 but does not exceed Rs.900/- duty payable Rs.6.75 paise and Rs.900 but does not exceed Rs.1000/- duty payable Rs.7.50 paise for every Rs.500 or part thereof in excess of Rs.1000/- duty payable is Rs.3.75 paise. 2. Where the amount or value of the share as set forth therein does not exceed Rs.50/-, stamp duty payable 0.75paise and Rs.50 but not exceed Rs.100 duty Rs.1.50 and Rs.100 but does not exceed Rs.200 duty Rs.3 and Rs.200 but does not exceed Rs.300 duty Rs.4.50 and Rs.300 but does not exceed Rs.400 duty Rs.6 and Rs.400 but does not exceed Rs.500 duty Rs.7.50 and Rs.500 but does not exceed Rs.600 duty Rs.9 and Rs.600 but does not exceed Rs 700 duty Rs 10.50 and Rs 700 but does not exceed Rs 800 duty Rs 12 and Rs 800 but does not exceed Rs 900 duty Rs 13.50 and Rs 900 but does not exceed Rs 1000 duty Rs 15 and for every Rs 500 or part there of in excess of Rs 1000 Stamp duty payable is Rs 7.50.",
+      "registration_fee_published": "Regn fee chargeable 2% for a sum equal to the amount or value of the property setteled, but maximum Rs.25,000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 35,
+      "kind": "instrument",
+      "pdf_page": "13",
+      "document_or_service": "Registration of Development Agreement (Article - 5b2)",
+      "stamp_duty_published": "If relating to construction of a building on a land by a person other than the owner or lessee of such land and having a stipulation that after construction such building shall be held jointly or severally by that other person and the owner or the lessee as the case may be of such land or that it shall be sold jointly or severally by them or that a part of it shall be held jointly or severally by them and the remaining part thereof shall be sold jointly or severally by them Stamp duty payable 5% on a consideration equal to the amount or value of the land .",
+      "registration_fee_published": "Regn fee chargeable 2% for a sum equal to the amount or value of the property setteled, but maximum Rs.25,000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 36,
+      "kind": "instrument",
+      "pdf_page": "13",
+      "document_or_service": "Registration of Dissolution of Partnership (Article - 46 B)",
+      "stamp_duty_published": "Stamp duty payable Rs.100/-.",
+      "registration_fee_published": "Regn fee chargeable Rs,100/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 37,
+      "kind": "instrument",
+      "pdf_page": "13",
+      "document_or_service": "Registration of Divorce (Article - 29)",
+      "stamp_duty_published": "Stamp duty payable Rs.50/-.",
+      "registration_fee_published": "Regn fee chargeable Rs,100/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 38,
+      "kind": "instrument",
+      "pdf_page": "13",
+      "document_or_service": "Registration of Indemnity Bond (Article - 34)",
+      "stamp_duty_published": "1. Where the amount secured does not exceed Rs 100, stamp duty payble Rs 10 only. 2. In any other case stamp duty payble Rs 100",
+      "registration_fee_published": "Regn fee chargeable 2% for a sum equal to the amount or value of the property settled, but maximum Rs.25,000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 39,
+      "kind": "instrument",
+      "pdf_page": "13",
+      "document_or_service": "Registration of Surrender of Lease (Article - 61)",
+      "stamp_duty_published": "Stamp duty payable 7% on a consideration of Rs.1000/- or the duty with which such lease is chargeable whichever is less provided that the duty payable shall be rounded of to the next multiple of Rs.10.",
+      "registration_fee_published": "As per lease.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 40,
+      "kind": "instrument",
+      "pdf_page": "14",
+      "document_or_service": "Registration of Share Warrants (Article - 59)",
+      "stamp_duty_published": "1.Where the amount or value of the share as set forth therein does not exceed Rs.50/-, stamp duty payable 0.75paise and Rs.50 but not exceed Rs.100 duty Rs.1.50 and Rs.100 but does not exceed Rs.200 duty Rs.3 and Rs.200 but does not exceed Rs.300 duty Rs.4.50 and Rs.300 but does not exceed Rs.400 duty Rs.6 and Rs.400 but does not exceed Rs.500 duty Rs.7.50 and Rs.500 but does not exceed Rs.600 duty Rs.9 and Rs.600 but does not exceed Rs.700 duty Rs.10.50 and Rs.700 but does not exceed Rs.800 duty Rs.12 andRs.800 but does not exceed Rs.900 duty Rs.13.50 and Rs.900 but does not exceed Rs.1000 duty Rs.15 and for every Rs.500 or part thereof in excess of Rs.1000/- duty Rs.7.50 paise only.",
+      "registration_fee_published": "Regn fee chargeable 2% for a sum equal to the amount or value of the property setteled, but maximum Rs.25,000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 41,
+      "kind": "instrument",
+      "pdf_page": "15",
+      "document_or_service": "Registratio n of Transfer Deed (Article - 62)",
+      "stamp_duty_published": "Of debentures, being marketable securities, whether the debentures is liable to duty or net, except debentures provided for by sec.8 1- When the value of the share or the face amount of the debentures does not exceed Rs 500,stamp duty payable Rs10 and Rs500 but not exceed Rs 1000 duty Rs 20 and for every Rs 500 or part there of in excess of Rs 1000 duty Rs10. 2- Of any interest secured by a bond, mortgage deed or policy of insurance- (i) If the duty on such bond, mortgage deed or policy of insurance does not exceed Rs100 duty with witch such mortgage deed or policy is chargeable. (ii) In any other case duty case duty payable Rs100 3- Of any property under the Administrator general’s act 1913, sec 25 duty payable Rs100. 4- Of any trust property without consideration from are trustee to and other trustee or from a trustee a beneficiary stamp duty payable Rs70.",
+      "registration_fee_published": "Regestration fee chargeable 2% for a sum equal to the amount or value of the property setteled but maximum Rs 25000/-",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 42,
+      "kind": "instrument",
+      "pdf_page": "15",
+      "document_or_service": "Registration of Transfer for Lease (Article - 63)",
+      "stamp_duty_published": "Stamp duty payable 5% for a consideration equal to the amount of the consideration for the transfer",
+      "registration_fee_published": "Regn fee chargeable 2% for a sum equal to the amount or value of the property settled, but maximum Rs.25,000/-.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 43,
+      "kind": "instrument",
+      "pdf_page": "16",
+      "document_or_service": "Registration of Warrant for Goods (Article - 65)",
+      "stamp_duty_published": "When such goods exceed in value Rs.100/- , stamp duty payable Rs.10",
+      "registration_fee_published": "Regn fee chargeable Rs,100/-",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 44,
+      "kind": "service",
+      "pdf_page": "16",
+      "document_or_service": "Issue of Non- encumbrance Certificate",
+      "stamp_duty_published": "Court fee Rupees 02 for use of application",
+      "registration_fee_published": "search fee for Rs 05/- per year and application fee Rs 05/- only",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 45,
+      "kind": "service",
+      "pdf_page": "16",
+      "document_or_service": "Search/Inspecti on Application",
+      "stamp_duty_published": "NA",
+      "registration_fee_published": "search fee for Rs 05/- per year maximum Rs 100/- and application fee Rs 05/- only",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 46,
+      "kind": "service",
+      "pdf_page": "16",
+      "document_or_service": "Disposal of general Application for certified copy",
+      "stamp_duty_published": "Court fee Rupees 02 for use of application",
+      "registration_fee_published": "Regn. Fee chargeable is Rs. 2 per page, but minimum Rs. 100 for each document.",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 47,
+      "kind": "service",
+      "pdf_page": "16",
+      "document_or_service": "Delivery of general certified copy",
+      "stamp_duty_published": "NA",
+      "registration_fee_published": "NA",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 48,
+      "kind": "service",
+      "pdf_page": "16",
+      "document_or_service": "Disposal of Urgent Application for certified copy",
+      "stamp_duty_published": "Court fee Rupees 02 for use of application",
+      "registration_fee_published": "Regn. Fee chargeable is two times of serial no. 46 (above)",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 49,
+      "kind": "service",
+      "pdf_page": "16",
+      "document_or_service": "Delivery of Urgent certified copy",
+      "stamp_duty_published": "NA",
+      "registration_fee_published": "NA",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 50,
+      "kind": "service",
+      "pdf_page": "16",
+      "document_or_service": "Disposal of most urgent Application for certified copy",
+      "stamp_duty_published": "Court fee Rupees 02 for use of application",
+      "registration_fee_published": "Regn. Fee chargeable is three times of serial no. 46 (above)",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 51,
+      "kind": "service",
+      "pdf_page": "16",
+      "document_or_service": "Delivery of most urgent certified copy",
+      "stamp_duty_published": "NA",
+      "registration_fee_published": "NA",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 52,
+      "kind": "service",
+      "pdf_page": "17",
+      "document_or_service": "Delivery of registered document",
+      "stamp_duty_published": "NA",
+      "registration_fee_published": "NA",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 53,
+      "kind": "service",
+      "pdf_page": "17",
+      "document_or_service": "Disposal of Application for Compulsory marriage registration",
+      "stamp_duty_published": "NA",
+      "registration_fee_published": "NA",
+      "rebate_published": "No Rebate applicable"
+    },
+    {
+      "item": 54,
+      "kind": "service",
+      "pdf_page": "17–18",
+      "document_or_service": "Registration of Compulsory marriage application",
+      "stamp_duty_published": "NA",
+      "registration_fee_published": "Rupees one hundred one, In case the application is made within ninety days from the date of solemnization of marriage it shall be paid in cash to the registering officer/e-payment Rupees two hundred ,In case the application is made after ninety days from the date of solemnization of marriage it shall be paid in cash to the registering officer/e-payment For receiving a copy of marriage registration certificate, the fees shall be Rupees fifty to be paid in cash to the registering officer r/e- payment Application for certified copy:- Application for certified copy a court fee of Rupees one shall be affixed to it and ten Rupees stamp fee shall be payable. For ordinary copy ,fee payable shall be Rupees twenty five, the copy shall be provided within a week fee for urgent copy shall be Rupees fifty and it shall be provided within three days. For very urgent copy the fee shall be Rupees one hundred and it shall be provided within next day. Fee For INSPECTION (Rupees ten is to be paid as application fee in addition to inspection fee):- 1 .Rs25 ,In case the entry is for current year. 2. Rs50 In case the entry is for previous year .Similarly, Rs10 extra for every previous year.",
+      "rebate_published": ""
+    }
+  ],
+  "examples": [
+    {
+      "case": "Ordinary immovable sale",
+      "chargeable_amount_inr": 5000000,
+      "stamp_duty_inr": 250000,
+      "registration_fee_inr": 50000,
+      "sum_inr": 300000
+    },
+    {
+      "case": "Ordinary immovable sale",
+      "chargeable_amount_inr": 2000000,
+      "stamp_duty_inr": 100000,
+      "registration_fee_inr": 40000,
+      "sum_inr": 140000
+    },
+    {
+      "case": "Eligible woman, first qualifying acquisition",
+      "chargeable_amount_inr": 2500000,
+      "stamp_duty_inr": 93750,
+      "registration_fee_inr": 50000,
+      "sum_inr": 143750
+    },
+    {
+      "case": "Eligible woman, first qualifying acquisition",
+      "chargeable_amount_inr": 3000000,
+      "stamp_duty_inr": 118750,
+      "registration_fee_inr": 50000,
+      "sum_inr": 168750
+    },
+    {
+      "case": "Movable sale, expressed consideration",
+      "chargeable_amount_inr": 1000000,
+      "stamp_duty_inr": 20000,
+      "registration_fee_inr": 20000,
+      "sum_inr": 40000
+    },
+    {
+      "case": "Sale certificate, auction price",
+      "chargeable_amount_inr": 3000000,
+      "stamp_duty_inr": 150000,
+      "registration_fee_inr": 50000,
+      "sum_inr": 200000
+    },
+    {
+      "case": "Will",
+      "chargeable_amount_inr": null,
+      "stamp_duty_inr": 0,
+      "registration_fee_inr": 100,
+      "sum_inr": 100
+    },
+    {
+      "case": "Chargeable affidavit",
+      "chargeable_amount_inr": null,
+      "stamp_duty_inr": 10,
+      "registration_fee_inr": 100,
+      "sum_inr": 110
+    },
+    {
+      "case": "Qualifying promoter-to-allottee RERA agreement — fee pending",
+      "chargeable_amount_inr": null,
+      "stamp_duty_inr": 1000,
+      "registration_fee_inr": null,
+      "sum_inr": null
+    }
+  ],
+  "notice_index": [
+    {
+      "dept_index": "1",
+      "subject": "In the table of registration fees, for the words “twenty-five thousand rupees only”, the words “fifty thousand rupees only” shall be substituted",
+      "date_listed": "16 Nov 2025",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/11/20251118484150001.pdf"
+    },
+    {
+      "dept_index": "1.1",
+      "subject": "Number-28V.S.-5 Stamp 2001",
+      "date_listed": "10 Oct 2001",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/11/202511181641264601.pdf"
+    },
+    {
+      "dept_index": "2.1",
+      "subject": "Amendment in Rule 156 (Uttarakhand Adaptation and Modification) Order 2002",
+      "date_listed": "28 Oct 2002",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226173012150.pdf"
+    },
+    {
+      "dept_index": "2.2",
+      "subject": "The Indian Stamp (Uttarakhand Amendment) Ordinance, 2002",
+      "date_listed": "28 Oct 2002",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226365559833.pdf"
+    },
+    {
+      "dept_index": "2.3",
+      "subject": "Regarding Article 35 (Lease)",
+      "date_listed": "21 Dec 2002",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261450928586.pdf"
+    },
+    {
+      "dept_index": "3.1",
+      "subject": "Regarding electronic registration fees",
+      "date_listed": "19 Feb 2003",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151399852344.pdf"
+    },
+    {
+      "dept_index": "3.2",
+      "subject": "Regarding stamp duty exemption by the State Government on Sanskrutik Bhawan Kanwali",
+      "date_listed": "07 June 2003",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151978205949.pdf"
+    },
+    {
+      "dept_index": "3.3",
+      "subject": "Regarding stamp exemption executed by Uttar Pradesh State Industrial Development Corporation in favour of any person.",
+      "date_listed": "18 july 2003",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151389561058.pdf"
+    },
+    {
+      "dept_index": "3.4",
+      "subject": "Regarding stamp duty exemption on loan under Veer Chandra Singh Garhwali Tourism Self-Employment Scheme",
+      "date_listed": "15 Sep 2003",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151159376212.pdf"
+    },
+    {
+      "dept_index": "4.1",
+      "subject": "Regarding amendment in Notification No. 545.",
+      "date_listed": "25 Nov 2004",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/2025071575993356.pdf"
+    },
+    {
+      "dept_index": "4.2",
+      "subject": "Regarding exemption of stamp duty charged under Agricultural Legalization Project",
+      "date_listed": "31 jan 2004",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250715323531829.pdf"
+    },
+    {
+      "dept_index": "4.3",
+      "subject": "Regarding Industrial Development Corporation (SIDCUL)",
+      "date_listed": "19 July 2004",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250715848802185.pdf"
+    },
+    {
+      "dept_index": "5.1",
+      "subject": "Regarding scheduled banks and public financial institutions",
+      "date_listed": "21 Nov 2005",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261409581462.pdf"
+    },
+    {
+      "dept_index": "5.2",
+      "subject": "Regarding Life Insurance Corporation of India policy brands",
+      "date_listed": "04 Oct 2005",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502262029883134.pdf"
+    },
+    {
+      "dept_index": "5.3",
+      "subject": "Regarding Industrial Development Corporation v",
+      "date_listed": "22 Aug 2005",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261768804426.pdf"
+    },
+    {
+      "dept_index": "5.4",
+      "subject": "Regarding stamp duty exemption on loan under Veer Chandra Singh Garhwali Tourism Self-Employment Scheme",
+      "date_listed": "12 July 2005",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261290473502.pdf"
+    },
+    {
+      "dept_index": "5.5",
+      "subject": "Regarding exemption in stamp duty in-charge of Valmiki Ambedkar Awas Yojana",
+      "date_listed": "12 Apr 2005",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226460593464.pdf"
+    },
+    {
+      "dept_index": "6.1",
+      "subject": "Exemption on stamp duty chargeable on loan up to Rs 3 lakh",
+      "date_listed": "28 Dec 2006",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226159916168.pdf"
+    },
+    {
+      "dept_index": "6.2",
+      "subject": "Concession on lease given by Almora Magneside Limited to Vivekanand Parvatiya Krishi Anusandhan Sansthan Almora",
+      "date_listed": "28 Dec 2006",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261327059995.pdf"
+    },
+    {
+      "dept_index": "6.3",
+      "subject": "Related to the appointment of candidates selected by the Public Service Commission",
+      "date_listed": "30 oct 2006",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261319464535.pdf"
+    },
+    {
+      "dept_index": "6.4",
+      "subject": "50% exemption in stamp duty chargeable on developed land provided for Information Technology Parks and other theme parks",
+      "date_listed": "30 oct 2006",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226126469441.pdf"
+    },
+    {
+      "dept_index": "6.5",
+      "subject": "Stamp exemption on 1100 acres of land allotted to Tata Motors by SIDCUL and Pantnagar University",
+      "date_listed": "11 Sep 2006",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226877062817.pdf"
+    },
+    {
+      "dept_index": "6.6",
+      "subject": "Regarding reduction of up to 25% in the stamp duty chargeable on transfer of immovable property in favour of women",
+      "date_listed": "18 Aug 2006",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226288399635.pdf"
+    },
+    {
+      "dept_index": "6.7",
+      "subject": "Exemption of stamp duty up to Rs 115000 on land allotted to Uttarakhand Minority Welfare and Waqf Corporation",
+      "date_listed": "21 Nov 2005",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226138315134.pdf"
+    },
+    {
+      "dept_index": "6.8",
+      "subject": "Exemption in stamp duty chargeable on shops under Disabled Shop Construction Scheme for disabled persons",
+      "date_listed": "21 June 2006",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502262041809334.pdf"
+    },
+    {
+      "dept_index": "6.9",
+      "subject": "Exemption for converting Hemvati Nandan Bahuguna’s ancestral house into a museum",
+      "date_listed": "28 Jan 2006",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/2025022693343999.pdf"
+    },
+    {
+      "dept_index": "6.10",
+      "subject": "Actual selling price of SIDCUL",
+      "date_listed": "22 jan 2006",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261038793867.pdf"
+    },
+    {
+      "dept_index": "6.11",
+      "subject": "Stamp exemption upto 100000 for revival of Kashipur Kathai Mill",
+      "date_listed": "4 Jan 2006",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261038793867.pdf"
+    },
+    {
+      "dept_index": "8.1",
+      "subject": "Permission to work as Public Information Officer, Assistant Information Officer and Appellate Officer in compliance with Right to Information 2005",
+      "date_listed": "15 Dec 2008",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261634766244.pdf"
+    },
+    {
+      "dept_index": "8.2",
+      "subject": "Regarding direct recruitment process for Group C posts outside the purview of Public Service Commission",
+      "date_listed": "8 Oct 2008",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261116699397.pdf"
+    },
+    {
+      "dept_index": "8.3",
+      "subject": "Full exemption from stamp duty chargeable for setting up of private industrial establishments, mega project construction and service sector enterprises",
+      "date_listed": "15 Sept 2008",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226288441135.pdf"
+    },
+    {
+      "dept_index": "8.4",
+      "subject": "Premium of Rs. 2.85 lakh per acre fixed by SIDCUL for land allotted to Eldicon-SIDCUL Industrial Park Ltd., Sitarganj",
+      "date_listed": "5 Sept 2008",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261301540562.pdf"
+    },
+    {
+      "dept_index": "8.5",
+      "subject": "50% rebate on stamp duty chargeable on amount exceeding circle rate in case transfer is made at a rate higher than circle rate",
+      "date_listed": "25 Apr 2008",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261460103798.pdf"
+    },
+    {
+      "dept_index": "8.6",
+      "subject": "Exemption on stamp duty chargeable on mortgage deed on loan up to twenty lakhs under Bir Chandra Gadwali Tourism Self Employment Scheme",
+      "date_listed": "31 Mar 2008",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/2025022657838039.pdf"
+    },
+    {
+      "dept_index": "8.7",
+      "subject": "Notification No. 62XXVII(9)(06 Stamp Act 05)2006 ME Underlying Objective Stamp exemption on loan upto Rs. 3 lakh",
+      "date_listed": "31 Mar 2008",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261881207824.pdf"
+    },
+    {
+      "dept_index": "9.1",
+      "subject": "Provision of 25% rebate on stamp duty chargeable on transfer of immovable property upto the value of Rs. 20 lakhs individually or severally or in favour of one or more women",
+      "date_listed": "6 Oct 2009",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261117252311.pdf"
+    },
+    {
+      "dept_index": "9.2",
+      "subject": "Fee of Rs. 40 per 1000 on half the amount of consideration in the agreement or memorandum of agreement",
+      "date_listed": "2 Sept 2009",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226847217822.pdf"
+    },
+    {
+      "dept_index": "9.3",
+      "subject": "Certain sections under Schedule I-B of the Stamp Act, 1899 Stamp exemption",
+      "date_listed": "11 Sept 2009",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261347599832.pdf"
+    },
+    {
+      "dept_index": "9.4",
+      "subject": "Approval to reduce the percentage of additional stamp duty from 02% to 1% on certain transfers of property in development areas",
+      "date_listed": "6 July 2009",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226197225220.pdf"
+    },
+    {
+      "dept_index": "9.5",
+      "subject": "Article 5 – Regarding Agreement or Memorandum of Agreement",
+      "date_listed": "2 Sept 2009",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261623001613.pdf"
+    },
+    {
+      "dept_index": "9.6",
+      "subject": "Exemption from stamp duty applicable on loan up to Rs 3 lakh",
+      "date_listed": "15 July 2009",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261669269305.pdf"
+    },
+    {
+      "dept_index": "10.1",
+      "subject": "Registration Fee Amendment 2010",
+      "date_listed": "13 August 2010",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226587206790.pdf"
+    },
+    {
+      "dept_index": "10.2",
+      "subject": "Stamp duty based on actual selling price determined by SIDCUL",
+      "date_listed": "24 Dec 2010",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226621106768.pdf"
+    },
+    {
+      "dept_index": "10.3",
+      "subject": "Uttarakhand Stamp (Valuation of Property) Amendment Rules 2010",
+      "date_listed": "12 Nov 2010",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502262068128554.pdf"
+    },
+    {
+      "dept_index": "10.4",
+      "subject": "Information related to nomination of Public Information Officer and Assistant Public Information Officer in public authority units under RTI Act 2005",
+      "date_listed": "28 Sept 2010",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226203974240.pdf"
+    },
+    {
+      "dept_index": "10.5",
+      "subject": "Fee related changes in the registration fee table",
+      "date_listed": "13 August 2010",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226802812454.pdf"
+    },
+    {
+      "dept_index": "10.6",
+      "subject": "Exemption from stamp duty chargeable on donation deed in favour of NIT",
+      "date_listed": "12 April 2010",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502262011599876.pdf"
+    },
+    {
+      "dept_index": "10.7",
+      "subject": "The rate of stamp duty chargeable on transfer of all immovable properties has been reduced from 7% to 6%",
+      "date_listed": "6 April 2010",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226621730164.pdf"
+    },
+    {
+      "dept_index": "10.8",
+      "subject": "Regarding Sub District Jaspur",
+      "date_listed": "8 March 2010",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226447706663.pdf"
+    },
+    {
+      "dept_index": "11.1",
+      "subject": "Uttarakhand Stamp and Registration Department (Group A) Service Rules 2001",
+      "date_listed": "8 July 2011",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261475699981.pdf"
+    },
+    {
+      "dept_index": "11.2",
+      "subject": "25% exemption in stamp duty chargeable on transfer of immovable property up to the value of Rs. 5 lakh by persons with disabilities",
+      "date_listed": "2 Dec 2011",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226885729570.pdf"
+    },
+    {
+      "dept_index": "11.3",
+      "subject": "Regarding reduction in the rate of stamp duty chargeable in partition deeds executed in favour of family members under Article 45.",
+      "date_listed": "24 Jan 2011",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261501933306.pdf"
+    },
+    {
+      "dept_index": "11.4",
+      "subject": "Stamp duty chargeable on deeds executed in favour of co-owner 6% to 0.25% maximum Rs. 1000",
+      "date_listed": "24 Jan 2011",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226239773642.pdf"
+    },
+    {
+      "dept_index": "11.5",
+      "subject": "Exemption from stamp duty chargeable on loans up to Rs 5 lakh",
+      "date_listed": "24 Jan 2011",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261428294489.pdf"
+    },
+    {
+      "dept_index": "11.6",
+      "subject": "Exemption from stamp duty chargeable on loans up to Rs 5 lakh",
+      "date_listed": "11 April 2011",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261623466029.pdf"
+    },
+    {
+      "dept_index": "11.7",
+      "subject": "Stamp duty chargeable on transfer of immovable property reduced from 6% to 5%",
+      "date_listed": "31 May 2011",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261182625528.pdf"
+    },
+    {
+      "dept_index": "12.1",
+      "subject": "Uttarakhand Hindu Marriage Registration Amendment Rules 2012",
+      "date_listed": "18 Sept 2012",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226552795266.pdf"
+    },
+    {
+      "dept_index": "12.2",
+      "subject": "Uttarakhand Stamp (Payment of Fee through E-Stamp Certificates) Amendment Rules 2012",
+      "date_listed": "27 Sept 2012",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226482967655.pdf"
+    },
+    {
+      "dept_index": "13.1",
+      "subject": "Revised Updated GOs",
+      "date_listed": "20 March 2013",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226358122907.pdf"
+    },
+    {
+      "dept_index": "13.2",
+      "subject": "Concessions given to persons with disabilities",
+      "date_listed": "23 July 2013",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/2025022651843889.pdf"
+    },
+    {
+      "dept_index": "13.3",
+      "subject": "Rebate to women",
+      "date_listed": "28 July 2013",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250719635440711.pdf"
+    },
+    {
+      "dept_index": "14.1",
+      "subject": "Serving and retired military officers of the state will get 25% stamp duty exemption on immovable property up to Rs 25 lakh",
+      "date_listed": "28 Feb 2014",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226117739468.pdf"
+    },
+    {
+      "dept_index": "15.1",
+      "subject": "Uttarakhand Stamp (Valuation of Property) Amendment Rules 2015",
+      "date_listed": "14 Oct 2015",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226856049118.pdf"
+    },
+    {
+      "dept_index": "15.2",
+      "subject": "Exemptions mentioned in Micro Small Medium Enterprises Policy 2015",
+      "date_listed": "29 Oct 2015",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261936726416.pdf"
+    },
+    {
+      "dept_index": "15.3",
+      "subject": "Article 5 Maximum stamp duty on agreement or memorandum of agreement Rs 1000",
+      "date_listed": "27 August 2015",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/2025022629219140.pdf"
+    },
+    {
+      "dept_index": "15.4",
+      "subject": "Grant of rescission of the Stamp Act No. 74XXVII(9) of 2008 chargeable on transfer at a rate higher than the circle rate",
+      "date_listed": "14 Sept 2015",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502262135874800.pdf"
+    },
+    {
+      "dept_index": "16.1",
+      "subject": "Discount to self help groups",
+      "date_listed": "26 Dec 2016",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261256106030.pdf"
+    },
+    {
+      "dept_index": "16.2",
+      "subject": "Uttarakhand Stamp (Valuation of Property) Amendment Rules 2016",
+      "date_listed": "30 March 2016",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261057407234.pdf"
+    },
+    {
+      "dept_index": "17.1",
+      "subject": "Notification No. 66 in Section B1 of Article 5 of Article 1B of the Indian Statutes Act, 1899",
+      "date_listed": "4 Dec 2017",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226744652225.pdf"
+    },
+    {
+      "dept_index": "17.2",
+      "subject": "Exemption from stamp duty on free land donated for public purpose",
+      "date_listed": "17 Sept 2014",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226609542864.pdf"
+    },
+    {
+      "dept_index": "17.3",
+      "subject": "25% discount in stamp duty twice in lifetime on transfer of immovable property worth up to Rs 25 lakh to a female buyer",
+      "date_listed": "31 July 2017",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261575812336.pdf"
+    },
+    {
+      "dept_index": "17.4",
+      "subject": "Exemption from stamp duty on mortgage for loans taken for agricultural activities up to Rs. 5 lakh",
+      "date_listed": "12 April 2017",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226492926784.pdf"
+    },
+    {
+      "dept_index": "18.1",
+      "subject": "uttarakhand_transfer_act_2017_(1)",
+      "date_listed": "6 Feb 2018",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/06/20250623864176917.pdf"
+    },
+    {
+      "dept_index": "18.2",
+      "subject": "Regarding the exercise of powers conferred under section 5",
+      "date_listed": "11 Dec 2018",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261249618150.pdf"
+    },
+    {
+      "dept_index": "18.3",
+      "subject": "Exemption of Rs 2853700 in stamp duty chargeable in various account numbers to Swami Vivekanand Health Mission Society, Dehradun for charitable hospital",
+      "date_listed": "7 Feb 2018",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226243799763.pdf"
+    },
+    {
+      "dept_index": "19.1",
+      "subject": "Regarding Prime Minister Housing Scheme and other housing schemes",
+      "date_listed": "12 Feb 2019",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/2025022664579816.pdf"
+    },
+    {
+      "dept_index": "19.2",
+      "subject": "Regarding Prime Minister Housing Scheme",
+      "date_listed": "12 Feb 2019",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226454866076.pdf"
+    },
+    {
+      "dept_index": "22.1",
+      "subject": "निःशक्त व्यक्तियों के छूट प्रदान हेतु",
+      "date_listed": "27 Dec 2022",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250718801878771.pdf"
+    },
+    {
+      "dept_index": "23.1",
+      "subject": "MSME_2023",
+      "date_listed": "29 Dec 2023",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151619589683.pdf"
+    },
+    {
+      "dept_index": "23.2",
+      "subject": "Mannual rule 292 and 304_2023",
+      "date_listed": "14 Dec 2023",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250715918151111.pdf"
+    },
+    {
+      "dept_index": "23.3",
+      "subject": "Stamp Amendment Rule_2023",
+      "date_listed": "24 April 2023",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250715580103140.pdf"
+    },
+    {
+      "dept_index": "23.4",
+      "subject": "Lisa_2023",
+      "date_listed": "10 March 2025",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151862317933.pdf"
+    },
+    {
+      "dept_index": "24.1",
+      "subject": "Amritsar-Kolkata Industrial corridor",
+      "date_listed": "21 Dec 2024",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250717632996840.pdf"
+    },
+    {
+      "dept_index": "24.2",
+      "subject": "प्रधानमंत्री आवास योजना (शहरी)",
+      "date_listed": "18 Sep 2024",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250717864028704.pdf"
+    },
+    {
+      "dept_index": "24.3",
+      "subject": "E Stamp Adhishuchna_2024",
+      "date_listed": "03 Sep 2024",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250715446177008.pdf"
+    },
+    {
+      "dept_index": "24.4",
+      "subject": "Army Chavani Adhisuchna_2024",
+      "date_listed": "15 Aug 2024",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151224059728.pdf"
+    },
+    {
+      "dept_index": "24.5",
+      "subject": "Agriculture loan_2024",
+      "date_listed": "02 Aug 2024",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151501165965.pdf"
+    },
+    {
+      "dept_index": "24.6",
+      "subject": "MSME SWS_2024",
+      "date_listed": "19 March 2024",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151805134971.pdf"
+    },
+    {
+      "dept_index": "25.1",
+      "subject": "Central Record Room_2025",
+      "date_listed": "14 August 2025",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250715195040292.pdf"
+    },
+    {
+      "dept_index": "25.2",
+      "subject": "Registration Clerk Niyamawali_2025",
+      "date_listed": "11 June 2025",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151006555498.pdf"
+    },
+    {
+      "dept_index": "25.3",
+      "subject": "Allotee Promoter_2025",
+      "date_listed": "09 May 2025",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250715201330481.pdf"
+    },
+    {
+      "dept_index": "25.4",
+      "subject": "Structure GO_2025",
+      "date_listed": "17 March 2025",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151057284407.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "source": "Schedule landing page",
+      "url": "https://registration.uk.gov.in/document/schedule-of-stamp-duty-and-registration-fee/",
+      "purpose": "Department source of the consolidated table."
+    },
+    {
+      "source": "Current schedule attachment",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/03/202503221356169495.pdf",
+      "purpose": "SHA-256 4a3af3165841672f7deb3cd17e2d7fc8a1758fdb9fbd74cf8e51baa2e1580e75"
+    },
+    {
+      "source": "Stamp duty and fee notices",
+      "url": "https://registration.uk.gov.in/stampduty-registration-fee/",
+      "purpose": "Links on this page point to government-hosted copies published by the department."
+    },
+    {
+      "source": "Notice 1",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/11/20251118484150001.pdf",
+      "purpose": "In the table of registration fees, for the words “twenty-five thousand rupees only”, the words “fifty thousand rupees only” shall be substituted"
+    },
+    {
+      "source": "Notice 17.1",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/20250226744652225.pdf",
+      "purpose": "Notification No. 66 in Section B1 of Article 5 of Article 1B of the Indian Statutes Act, 1899"
+    },
+    {
+      "source": "Notice 17.3",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/02/202502261575812336.pdf",
+      "purpose": "25% discount in stamp duty twice in lifetime on transfer of immovable property worth up to Rs 25 lakh to a female buyer"
+    },
+    {
+      "source": "Notice 24.5",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/202507151501165965.pdf",
+      "purpose": "Agriculture loan_2024"
+    },
+    {
+      "source": "Notice 25.3",
+      "url": "https://cdnbbsr.s3waas.gov.in/s32d579dc29360d8bbfbb4aa541de5afa9/uploads/2025/07/20250715201330481.pdf",
+      "purpose": "Allotee Promoter_2025"
+    }
+  ]
+}

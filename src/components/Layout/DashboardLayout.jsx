@@ -42,7 +42,37 @@ const KARNATAKA_SERVICES = [
 ];
 
 // ─── Indian States for dropdown ─────────────────────────────────────────────
-const STATES = ['DELHI', 'MAHARASHTRA', 'TELANGANA', 'KARNATAKA'];
+const STATES = [
+  'ANDHRA PRADESH',
+  'ARUNACHAL PRADESH',
+  'ASSAM',
+  'BIHAR',
+  'CHHATTISGARH',
+  'DELHI',
+  'GOA',
+  'GUJARAT',
+  'HARYANA',
+  'HIMACHAL PRADESH',
+  'JHARKHAND',
+  'KARNATAKA',
+  'KERALA',
+  'MADHYA PRADESH',
+  'MAHARASHTRA',
+  'MANIPUR',
+  'MEGHALAYA',
+  'MIZORAM',
+  'NAGALAND',
+  'ODISHA',
+  'PUNJAB',
+  'RAJASTHAN',
+  'SIKKIM',
+  'TAMIL NADU',
+  'TELANGANA',
+  'TRIPURA',
+  'UTTAR PRADESH',
+  'UTTARAKHAND',
+  'WEST BENGAL'
+];
 
 // ─── Activity Feed Data ──────────────────────────────────────────────────────
 const ACTIVITY_DATA = [
@@ -124,7 +154,7 @@ const SMART_TOOLS = [
 
 // ─── DashboardLayout Component ───────────────────────────────────────────────
 export default function DashboardLayout({ children, activePanel, onToolSelect, onLogout, onProfileSelect, onCasesSelect }) {
-  const [selectedState, setSelectedState] = useState('KARNATAKA (KA)');
+  const [selectedState, setSelectedState] = useState('Select the State');
   const [stateDropdownOpen, setStateDropdownOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [activeNavItem, setActiveNavItem] = useState('dashboard');
@@ -364,7 +394,7 @@ export default function DashboardLayout({ children, activePanel, onToolSelect, o
               <div className="dashboard-lower">
                 {/* Main panel — Activity or OCR or Profile or Cases */}
                 {activePanel === 'profile' || activePanel === 'cases' ? (
-                  <div className="profile-panel" style={activePanel === 'cases' ? {height: '100%'} : {}}>
+                  <div className="profile-panel" style={activePanel === 'cases' ? { height: '100%' } : {}}>
                     {children}
                   </div>
                 ) : activePanel === 'ocr' || activePanel === 'processing' || activePanel === 'results' || activePanel === 'stamp-duty' ? (
